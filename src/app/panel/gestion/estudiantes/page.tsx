@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Descargar from "@/components/Descargar";
 import { contextoGestion } from "@/lib/datos/gestion";
 import { GRADOS } from "@/lib/datos/catalogos";
 import { EDITORES, LECTORES, claveNombre } from "@/lib/datos/estudiantes";
@@ -62,7 +63,7 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
       {!lista.length ? (
         <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Primero crea el año lectivo y los cursos en <Link href="/panel/gestion/cursos" className="font-medium underline">Cursos y asignaturas</Link>.
-          Mientras tanto puedes descargar la <a download href="/panel/gestion/estudiantes/plantilla" className="font-medium underline">plantilla de Excel</a> para irla llenando.
+          Mientras tanto puedes descargar la <Descargar href="/panel/gestion/estudiantes/plantilla" className="font-medium underline">plantilla de Excel</Descargar> para irla llenando.
         </p>
       ) : (
         <div className="mt-6 grid gap-6 lg:grid-cols-[220px_1fr]">
@@ -219,7 +220,7 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
               <section className={`${tarjeta} mt-0`}>
                 <h2 className="font-semibold text-slate-900">Cargar la nómina desde Excel</h2>
                 <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-600">
-                  <li>Descarga la <a download href="/panel/gestion/estudiantes/plantilla" className="font-medium text-marca underline">plantilla vacía</a> (o una <a download href="/panel/gestion/estudiantes/plantilla?ejemplo=1" className="font-medium text-marca underline">nómina de ejemplo ficticia</a> para practicar).</li>
+                  <li>Descarga la <Descargar href="/panel/gestion/estudiantes/plantilla" className="font-medium text-marca underline">plantilla vacía</Descargar> (o una <Descargar href="/panel/gestion/estudiantes/plantilla?ejemplo=1" className="font-medium text-marca underline">nómina de ejemplo ficticia</Descargar> para practicar).</li>
                   <li>Llénala con una fila por estudiante. También sirve la <b>nómina que descarga el Ministerio</b> (No., Cédula, Nombres completos, Cuenta) o el Excel de la ficha de Sistema Orozco.</li>
                   <li>Súbela aquí. Primero la <b>nómina del Ministerio</b>; después, si quieres, el Excel de fichas de Orozco (.xls) para completar madre, padre y representante. Nadie se duplica: se reconoce por la cédula.</li>
                 </ol>

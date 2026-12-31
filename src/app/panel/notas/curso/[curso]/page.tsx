@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { tarjeta } from "@/app/panel/gestion/Mensajes";
 import BotonConfirmar from "@/app/panel/gestion/BotonConfirmar";
@@ -64,10 +65,10 @@ export default async function CursoNotasPage({ params, searchParams }: {
             )}
           </div>
           <div className="grid content-start gap-2">
-            <a download href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}`}
+            <Descargar href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}`}
               className="rounded-lg bg-marca px-4 py-2 text-center text-sm font-semibold text-white hover:bg-marca-oscuro">
               ⬇ Boletines de todo el curso (PDF)
-            </a>
+            </Descargar>
             <span className="text-center text-xs text-slate-500">Un estudiante por página, en la hoja membretada. Cada boletín individual se baja desde la tabla.</span>
           </div>
         </div>
@@ -100,7 +101,7 @@ export default async function CursoNotasPage({ params, searchParams }: {
                     {materias.map((m) => <td key={m.claseId} className="px-1 py-1.5 text-center tabular-nums">{v(d.nota(m.claseId, periodo, e.id))}</td>)}
                     <td className="border-l border-slate-100 bg-marca-50/60 px-1 py-1.5 text-center font-semibold tabular-nums">{v(d.promedioGeneral(periodo, e.id))}</td>
                     <td className="px-1 py-1.5 text-center">
-                      <a download href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}&e=${e.id}`} className="text-xs font-semibold text-marca hover:underline">⬇ PDF</a>
+                      <Descargar href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}&e=${e.id}`} className="text-xs font-semibold text-marca hover:underline">⬇ PDF</Descargar>
                     </td>
                   </tr>
                 ))}

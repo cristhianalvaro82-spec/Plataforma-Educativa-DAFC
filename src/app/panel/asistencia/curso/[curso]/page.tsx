@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { botonPrincipal, entrada, tarjeta } from "@/app/panel/gestion/Mensajes";
 import BotonConfirmar from "@/app/panel/gestion/BotonConfirmar";
@@ -40,9 +41,9 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
             <span className="px-2 text-base font-semibold text-slate-800">{nombreMes(mes)}</span>
             {mes < mesDe(hoy) && <Link href={`?mes=${sumarMes(mes, 1)}`} className="rounded-lg border border-marca-200 px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">Mes siguiente →</Link>}
           </div>
-          <a download href={`/panel/asistencia/curso/${curso.id}/pdf?mes=${mes}`} className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
+          <Descargar href={`/panel/asistencia/curso/${curso.id}/pdf?mes=${mes}`} className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
             🖨 Reporte mensual del curso (PDF)
-          </a>
+          </Descargar>
         </div>
         <p className="mt-3 text-sm text-slate-600">
           Si todas las asignaturas coinciden, ese es el estado del día; si no, vale la <b>primera hora</b> registrada. <b className="text-rojo">FI</b> falta injustificada ·

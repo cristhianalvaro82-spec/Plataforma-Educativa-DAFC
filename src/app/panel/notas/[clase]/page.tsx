@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { archivo, botonPrincipal, tarjeta } from "@/app/panel/gestion/Mensajes";
 import { cargarClase, nombreCurso } from "@/lib/notas/datos";
@@ -120,10 +121,10 @@ export default async function NotasClasePage({ params, searchParams }: {
               Descarga la lista del curso con las notas que ya tiene, complétala en Excel y súbela aquí. Tiene las columnas de insumos que fijó la institución.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <a download href={`/panel/notas/${clase.id}/excel?t=${vista}`}
+              <Descargar href={`/panel/notas/${clase.id}/excel?t=${vista}`}
                 className="rounded-lg border-2 border-marca bg-white px-4 py-2 text-sm font-semibold text-marca hover:bg-marca hover:text-white">
                 ⬇ Descargar Excel del {vista}.{vista === 2 ? "º" : "er"} trimestre
-              </a>
+              </Descargar>
             </div>
             {d.puedeEditar(vista) && (
               <form action={importarNotas} className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { botonPrincipal, tarjeta } from "@/app/panel/gestion/Mensajes";
 import { nombreCurso } from "@/lib/notas/datos";
@@ -73,12 +74,12 @@ export default async function AsistenciaClasePage({ params, searchParams }: {
             {mes < mesDe(hoy) && <Link href={`?mes=${sumarMes(mes, 1)}`} className="rounded-lg border border-marca-200 px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">Mes siguiente →</Link>}
           </div>
           <div className="flex flex-wrap gap-2">
-            <a download href={`/panel/asistencia/${claseId}/hoja?mes=${mes}&llena=1`} className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
+            <Descargar href={`/panel/asistencia/${claseId}/hoja?mes=${mes}&llena=1`} className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
               🖨 Asistencia del mes (PDF)
-            </a>
-            <a download href={`/panel/asistencia/${claseId}/hoja?mes=${mes}`} className="rounded-lg border border-marca-200 px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">
+            </Descargar>
+            <Descargar href={`/panel/asistencia/${claseId}/hoja?mes=${mes}`} className="rounded-lg border border-marca-200 px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">
               Hoja en blanco para el leccionario
-            </a>
+            </Descargar>
           </div>
         </div>
         <p className="mt-3 text-sm text-slate-600">

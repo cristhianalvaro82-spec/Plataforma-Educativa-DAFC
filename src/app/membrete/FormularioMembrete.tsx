@@ -1,5 +1,6 @@
 "use client";
 
+import { avisar } from "@/components/Aviso";
 import { useEffect, useState } from "react";
 import { Packer } from "docx";
 import { crearOficio, type DatosInstitucion } from "@/lib/word/membrete";
@@ -98,6 +99,9 @@ export default function FormularioMembrete({ inicial }: { inicial?: Inicial }) {
       a.download = `${oficio.tipo}-${oficio.numero}.docx`;
       a.click();
       URL.revokeObjectURL(url);
+      avisar(`Descarga lista: ${a.download}. Búscala en la carpeta Descargas.`);
+    } catch {
+      avisar("No se pudo generar el documento.", "error");
     } finally {
       setGenerando(false);
     }
