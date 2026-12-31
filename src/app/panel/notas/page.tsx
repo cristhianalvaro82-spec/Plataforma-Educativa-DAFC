@@ -42,9 +42,17 @@ export default async function NotasPage({ searchParams }: { searchParams: Promis
             const cu = cs[0].cursos!;
             return (
               <div key={cu.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <h3 className="font-semibold text-slate-900">{nombreCurso(cu)}
-                  <span className="ml-2 text-sm font-normal text-slate-500">{cu.especialidad ? `${cu.especialidad} · ` : ""}Jornada {cu.jornada}</span>
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold text-slate-900">{nombreCurso(cu)}
+                    <span className="ml-2 text-sm font-normal text-slate-500">{cu.especialidad ? `${cu.especialidad} · ` : ""}Jornada {cu.jornada}</span>
+                  </h3>
+                  {(cu.tutor_id === user.id || veTodo) && (
+                    <Link href={`/panel/notas/curso/${cu.id}`}
+                      className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
+                      📄 Notas del curso y boletines
+                    </Link>
+                  )}
+                </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {cs.map((c) => (
                     <Link key={c.id} href={`/panel/notas/${c.id}`}

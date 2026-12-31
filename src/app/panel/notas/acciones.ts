@@ -145,3 +145,21 @@ export async function quitarInsumo(f: FormData) {
   revalidatePath(`/panel/notas/${clase}`);
   volver(ruta, "ok", `Insumo ${indice} quitado.`);
 }
+
+/** El tutor certifica que las notas de un periodo del curso son las correctas. */
+export async function certificarNotas(f: FormData) {
+  const { cargarCurso } = await import("@/lib/notas/curso");
+  const curso = texto(f, "curso");
+  const periodo = Number(texto(f, "periodo"));
+  const ruta = `/panel/notas/curso/${curso}?p=${periodo}`;
+  const d = await cargarCurso(curso);
+  if (!d) volver("/panel/notas", "error", "No encontré ese curso.");
+  if (!d!.puedeCertificar) volver(ruta, "error", "Solo el tutor del curso, el administrador o el Vicerrectorado pueden certificar.");
+  const faltan = d!.faltantes(periodo);
+  if (faltan) volver(ruta, "error", `Todavía faltan ${faltan} notas en este curso. Se puede certificar cuando estén todas.`);
+  const { error } = await d!.supabase.from("certificaciones").upsert(
+    { curso_id: curso, periodo, certificado_por: d!.user.id, certificado_en: new Date().toISOString() }, { onConflict: "curso_id,periodo" });
+  if (error) volver(ruta, "error", /certificaciones/.test(error.message) ? "Falta activar la certificación en la base de datos (archivo 0009_certificaciones.sql)." : explicar(error.message));
+  revalidatePath(`/panel/notas/curso/${curso}`);
+  volver(ruta, "ok", "Notas certificadas. Ya puedes descargar los boletines en PDF.");
+}

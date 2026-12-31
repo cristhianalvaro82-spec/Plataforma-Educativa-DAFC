@@ -44,7 +44,7 @@ export function promedioInsumos(insumos: (number | null)[]): number | null {
  * Con pesos 15/15 el promedio de proyecto y examen es simple, como en el instructivo.
  * Devuelve null si falta algún componente con peso.
  */
-export function notaTrimestre(n: NotasTrimestre, p: Pesos = PESOS_POR_DEFECTO): number | null {
+export function componentes(n: NotasTrimestre, p: Pesos = PESOS_POR_DEFECTO): { formativa: number; sumativa: number; nota: number } | null {
   const ins = promedioInsumos(n.insumos);
   const pesoSum = p.proyecto + p.examen;
   if ((p.insumos > 0 && ins == null) || (p.proyecto > 0 && n.proyecto == null) || (p.examen > 0 && n.examen == null)) return null;
@@ -53,7 +53,11 @@ export function notaTrimestre(n: NotasTrimestre, p: Pesos = PESOS_POR_DEFECTO): 
   const formativa = truncar(((ins ?? 0) * p.insumos) / total);
   const promSum = pesoSum > 0 ? truncar(((n.proyecto ?? 0) * p.proyecto + (n.examen ?? 0) * p.examen) / pesoSum) : 0;
   const sumativa = truncar((promSum * pesoSum) / total);
-  return truncar(formativa + sumativa);
+  return { formativa, sumativa, nota: truncar(formativa + sumativa) };
+}
+
+export function notaTrimestre(n: NotasTrimestre, p: Pesos = PESOS_POR_DEFECTO): number | null {
+  return componentes(n, p)?.nota ?? null;
 }
 
 /** Promedio anual: promedio de los tres trimestres; null si falta alguno. */
