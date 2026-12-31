@@ -109,7 +109,7 @@ export default function FormularioMembrete({ inicial }: { inicial?: Inicial }) {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">Mi institución y membrete</h1>
+      <h1 className="text-2xl font-bold text-marca">Mi institución y membrete</h1>
       <p className="mt-1 text-slate-600">
         {inicial?.inst
           ? "Los datos vienen de tu institución. Puedes ajustarlos aquí solo para este documento."
@@ -117,8 +117,8 @@ export default function FormularioMembrete({ inicial }: { inicial?: Inicial }) {
       </p>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-3 font-semibold text-slate-800">1. Datos de la institución</h2>
+        <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+          <h2 className="mb-3 font-semibold text-marca">1. Datos de la institución</h2>
           <div className="grid gap-3">
             <input className={campo} placeholder="Nombre de la unidad educativa" value={inst.nombre} onChange={set("nombre")} />
             <div className="grid grid-cols-2 gap-3">
@@ -146,8 +146,8 @@ export default function FormularioMembrete({ inicial }: { inicial?: Inicial }) {
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-3 font-semibold text-slate-800">2. Oficio de prueba</h2>
+        <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+          <h2 className="mb-3 font-semibold text-marca">2. Oficio de prueba</h2>
           <div className="grid gap-3">
             <div className="grid grid-cols-2 gap-3">
               <input className={campo} placeholder="Número" value={oficio.numero} onChange={setO("numero")} />

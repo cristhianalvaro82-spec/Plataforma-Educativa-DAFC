@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Titulo from "@/components/Titulo";
 import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { botonPrincipal, entrada, tarjeta } from "@/app/panel/gestion/Mensajes";
@@ -28,7 +29,7 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
       <Link href="/panel/asistencia" className="text-sm text-marca hover:underline">← Asistencia</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">Asistencia mensual · {nombreCurso(curso)}</h1>
+      <Titulo icono="asistencia">Asistencia mensual · {nombreCurso(curso)}</Titulo>
       <p className="text-sm text-slate-600">
         {curso.especialidad ? `${curso.especialidad} · ` : ""}Jornada {curso.jornada} · Año lectivo {d.anio}{d.nombreTutor ? ` · Tutor: ${d.nombreTutor}` : ""}
       </p>
@@ -42,7 +43,7 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
             {mes < mesDe(hoy) && <Link href={`?mes=${sumarMes(mes, 1)}`} className="rounded-lg border border-marca-200 px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">Mes siguiente →</Link>}
           </div>
           <Descargar href={`/panel/asistencia/curso/${curso.id}/pdf?mes=${mes}`} className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
-            🖨 Reporte mensual del curso (PDF)
+            Reporte mensual del curso (PDF)
           </Descargar>
         </div>
         <p className="mt-3 text-sm text-slate-600">
@@ -95,7 +96,7 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
 
       {puedeJustificar && (
         <section className={tarjeta}>
-          <h2 className="font-semibold text-slate-900">Justificar faltas</h2>
+          <h2 className="font-semibold text-marca">Justificar faltas</h2>
           <p className="mt-1 text-sm text-slate-600">
             {d.justificaTodo
               ? "Como autoridad o Inspección puedes justificar faltas de cualquier duración."

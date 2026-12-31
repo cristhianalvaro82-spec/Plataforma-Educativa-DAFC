@@ -19,7 +19,7 @@ export default function BotonGuardar({ children, className }: { children: React.
   return (
     <button disabled={pending} aria-busy={pending}
       className={`${className ?? ""} ${pending ? "cursor-wait opacity-80" : ""} ${listo ? "!bg-green-700" : ""}`}>
-      {pending ? "⏳ Guardando…" : listo ? "✓ Guardado" : children}
+      {pending ? "Guardando…" : listo ? "✓ Guardado" : children}
     </button>
   );
 }

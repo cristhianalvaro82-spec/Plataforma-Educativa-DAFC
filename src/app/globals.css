@@ -2,8 +2,7 @@
 
 /* Paleta institucional · U.E. Dr. Andrés F. Córdova (tomada del logo oficial) */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-textos);
 
   --color-marca: #011681;        /* azul de las letras del logo */
   --color-marca-oscuro: #1E3067; /* azul del borde del escudo */
@@ -16,7 +15,8 @@
 }
 
 body {
-  background-color: #f8fafc;
+  font-family: var(--font-textos), sans-serif;
+  background-color: #ffffff;
   color: #0f172a;
 }
 
@@ -31,3 +31,17 @@ body.marcas-agua {
 /* Todo lo que se puede pulsar muestra la "manito" al pasar el mouse. */
 button, summary, select, label:has(input[type="checkbox"]), input[type="file"], input[type="checkbox"], input[type="date"] { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
+
+/* Títulos con letra redondeada. */
+h1, h2, .titulo { font-family: var(--font-titulos), sans-serif; font-weight: 700; }
+
+/* Iconos propios (src/components/Icono.tsx): azul principal, detalle rojo y separación del color del fondo. */
+.icono { overflow: visible; }
+.icono .im { fill: var(--color-marca); }
+.icono .ir { fill: var(--color-rojo); }
+.icono .ib { stroke: #fff; stroke-width: 3.5; paint-order: stroke; }
+.icono .ihueco { fill: #fff; }
+.icono .ik, .icono .il, .icono .irl { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.icono .ik { stroke: #fff; }
+.icono .il { stroke: var(--color-marca); }
+.icono .irl { stroke: var(--color-rojo); stroke-width: 5; }

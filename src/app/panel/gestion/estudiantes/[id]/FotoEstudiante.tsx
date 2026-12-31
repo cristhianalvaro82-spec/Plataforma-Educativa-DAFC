@@ -82,7 +82,7 @@ export default function FotoEstudiante(props: {
             <div className="flex flex-wrap gap-2">
               <button type="button" disabled={trabajando} onClick={() => entrada.current?.click()}
                 className="rounded-lg bg-marca px-4 py-2 text-sm font-semibold text-white hover:bg-marca-oscuro disabled:opacity-60">
-                {trabajando ? "Guardando…" : vista ? "📷 Cambiar foto" : "📷 Subir foto"}
+                {trabajando ? "Guardando…" : vista ? "Cambiar foto" : "Subir foto"}
               </button>
               {vista && (
                 <button type="button" disabled={trabajando} onClick={() => cambiar(null)}

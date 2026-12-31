@@ -8,14 +8,14 @@ export const SECCIONES = [
   ["/panel/gestion/cursos", "Cursos y asignaturas"],
   ["/panel/gestion/distribucion", "Distribución"],
   ["/panel/gestion/estudiantes", "Estudiantes"],
-  ["/panel/gestion/notas", "Notas"],
+  ["/panel/gestion/notas", "Trimestres"],
 ] as const;
 
 /** Menú de Gestión en forma de pestañas; resalta la sección actual. */
 export default function NavGestion() {
   const ruta = usePathname();
   return (
-    <nav className="sticky top-0 z-20 -mx-4 border-b border-slate-200 bg-[#f8fafc]/95 px-4 py-2 backdrop-blur">
+    <nav className="sticky top-0 z-20 -mx-4 border-b border-slate-200 bg-white/95 px-4 py-2 backdrop-blur">
       <div className="flex items-center gap-2 overflow-x-auto">
         <Link href="/panel" className="shrink-0 rounded-full px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100">← Panel</Link>
         <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-slate-400">Gestión</span>

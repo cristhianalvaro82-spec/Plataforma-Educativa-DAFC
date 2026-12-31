@@ -57,7 +57,7 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <Cabecera titulo="Estudiantes" texto="Nómina por curso y ficha de cada estudiante con madre, padre y representante legal." />
+      <Cabecera icono="estudiantes" titulo="Estudiantes" texto="Nómina por curso y ficha de cada estudiante con madre, padre y representante legal." />
       <Mensajes ok={ok} error={error} />
 
       {!lista.length ? (
@@ -88,13 +88,13 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
           </nav>
 
           {verSinCurso ? (
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="font-semibold text-slate-900">Sin curso · {sinCurso.length} estudiantes</h2>
+            <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+              <h2 className="font-semibold text-marca">Sin curso · {sinCurso.length} estudiantes</h2>
               <p className="mt-1 text-sm text-slate-600">
                 Son fichas guardadas de estudiantes que hoy no están en ningún curso (por ejemplo, porque no venían en la última nómina que subiste).
                 Puedes pasarlos a su curso o, si la ficha sobra, borrarla.
               </p>
-              {sinCurso.length === 0 ? <p className="mt-4 text-sm text-slate-500">No hay estudiantes sin curso. 👍</p> : (
+              {sinCurso.length === 0 ? <p className="mt-4 text-sm text-slate-500">No hay estudiantes sin curso.</p> : (
                 <>
                   <form id="asignar" action={asignarCurso} className="mt-4 flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-3">
                     <span className="text-sm">Pasar los marcados a:</span>
@@ -146,10 +146,10 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
           ) : (
 
           <div className="grid gap-6">
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-semibold text-slate-900">{actual.grado} &ldquo;{actual.paralelo}&rdquo; · {activos} estudiantes</h2>
+                  <h2 className="font-semibold text-marca">{actual.grado} &ldquo;{actual.paralelo}&rdquo; · {activos} estudiantes</h2>
                   <p className="text-xs text-slate-500">Jornada {actual.jornada}{anio ? ` · Año lectivo ${anio.nombre}` : ""}</p>
                 </div>
                 <form className="flex gap-2">
@@ -218,7 +218,7 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
 
             {editor && (
               <section className={`${tarjeta} mt-0`}>
-                <h2 className="font-semibold text-slate-900">Cargar la nómina desde Excel</h2>
+                <h2 className="font-semibold text-marca">Cargar la nómina desde Excel</h2>
                 <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-600">
                   <li>Descarga la <Descargar href="/panel/gestion/estudiantes/plantilla" className="font-medium text-marca underline">plantilla vacía</Descargar> (o una <Descargar href="/panel/gestion/estudiantes/plantilla?ejemplo=1" className="font-medium text-marca underline">nómina de ejemplo ficticia</Descargar> para practicar).</li>
                   <li>Llénala con una fila por estudiante. También sirve la <b>nómina que descarga el Ministerio</b> (No., Cédula, Nombres completos, Cuenta) o el Excel de la ficha de Sistema Orozco.</li>

@@ -60,12 +60,12 @@ export default async function FichaPage({ params, searchParams }: {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <Link href={volverA} className="text-sm text-marca hover:underline">← Volver a la nómina</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">{v(est.apellidos)} {v(est.nombres)}</h1>
+      <h1 className="mt-2 text-2xl font-bold text-marca">{v(est.apellidos)} {v(est.nombres)}</h1>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-slate-500">Ficha del estudiante{est.cedula ? ` · C.I. ${v(est.cedula)}` : ""}</p>
         <Descargar href={`/panel/gestion/estudiantes/${id}/descargar`}
           className="rounded-lg border-2 border-marca bg-white px-4 py-2 text-sm font-semibold text-marca hover:bg-marca hover:text-white">
-          ⬇ Descargar ficha en Word
+          Descargar ficha en Word
         </Descargar>
       </div>
       {!editor && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">Solo Inspección, DECE y el administrador pueden modificar la ficha.</p>}
@@ -79,7 +79,7 @@ export default async function FichaPage({ params, searchParams }: {
         <input type="hidden" name="id" value={id} />
         <input type="hidden" name="curso" value={curso ?? ""} />
         <section className={tarjeta}>
-          <h2 className="font-semibold text-slate-900">Datos del estudiante</h2>
+          <h2 className="font-semibold text-marca">Datos del estudiante</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-4">
             {CAMPOS_ESTUDIANTE.map(([k, t]) => <Campo key={k} nombre={k} etiqueta={t} valor={v(est[k])} activo={editor} />)}
           </div>
@@ -88,7 +88,7 @@ export default async function FichaPage({ params, searchParams }: {
           const f = fam(tipo);
           return (
             <section key={tipo} className={tarjeta}>
-              <h2 className="font-semibold text-slate-900">{NOMBRE_TIPO[tipo]}</h2>
+              <h2 className="font-semibold text-marca">{NOMBRE_TIPO[tipo]}</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-4">
                 {camposDe(tipo).map(([k, t]) => <Campo key={k} nombre={`${tipo}_${k}`} etiqueta={t} valor={v(f[k])} activo={editor} />)}
               </div>

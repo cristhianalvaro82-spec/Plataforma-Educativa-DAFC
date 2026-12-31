@@ -55,7 +55,7 @@ export default async function DistribucionPage({ searchParams }: { searchParams:
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Cabecera titulo="Distribución de trabajo" texto={`Qué docente dicta cada asignatura en cada curso${anio ? `, año lectivo ${anio.nombre}` : ""}.`} />
+      <Cabecera icono="distribucion" titulo="Distribución de trabajo" texto={`Qué docente dicta cada asignatura en cada curso${anio ? `, año lectivo ${anio.nombre}` : ""}.`} />
       <Mensajes ok={ok} error={error} />
 
       {faltan ? (
@@ -79,8 +79,8 @@ export default async function DistribucionPage({ searchParams }: { searchParams:
             })}
           </nav>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-semibold text-slate-900">{actual.grado} &ldquo;{actual.paralelo}&rdquo; · jornada {actual.jornada}</h2>
+          <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+            <h2 className="font-semibold text-marca">{actual.grado} &ldquo;{actual.paralelo}&rdquo; · jornada {actual.jornada}</h2>
             <p className="mt-1 text-sm text-slate-600">
               {actual.especialidad
                 ? <>Se muestran el tronco común y solo los módulos de <b>{actual.especialidad}</b> de este año, con las horas del plan de estudios ya puestas.</>
@@ -122,7 +122,7 @@ export default async function DistribucionPage({ searchParams }: { searchParams:
 
       {resumen.length > 0 && (
         <section className={tarjeta}>
-          <h2 className="font-semibold text-slate-900">Carga horaria por docente</h2>
+          <h2 className="font-semibold text-marca">Carga horaria por docente</h2>
           <ul className="mt-3 grid gap-1 text-sm sm:grid-cols-2">
             {resumen.map((r) => (
               <li key={r.nombre} className="flex justify-between border-b border-slate-100 py-1">

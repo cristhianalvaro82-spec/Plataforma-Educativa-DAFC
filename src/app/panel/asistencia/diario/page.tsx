@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Titulo from "@/components/Titulo";
 import Mensajes, { tarjeta } from "@/app/panel/gestion/Mensajes";
 import { GRADOS } from "@/lib/datos/catalogos";
 import { nombreCurso } from "@/lib/notas/datos";
@@ -111,7 +112,7 @@ export default async function PanelDiarioPage({ searchParams }: { searchParams: 
       <h2 className={`font-semibold ${color}`}>{titulo} ({filas.length})</h2>
       {!filas.length ? <p className="mt-2 text-sm text-slate-500">{vacio}</p> : (
         <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
-          <table className="w-full table-fixed text-left text-sm">
+          <table className="w-full min-w-[620px] table-fixed text-left text-sm">
             <colgroup><col className="w-40" /><col className="w-10" /><col /><col className="w-56" /></colgroup>
             <thead className="bg-marca-50 text-xs text-slate-600"><tr><th className="px-3 py-2">Curso</th><th className="px-1 py-2">N.º</th><th className="px-3 py-2">Estudiante</th><th className="px-3 py-2">{col3}</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
@@ -133,7 +134,7 @@ export default async function PanelDiarioPage({ searchParams }: { searchParams: 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
       <Link href="/panel/asistencia" className="text-sm text-marca hover:underline">← Asistencia</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">Panel de asistencia · Inspección</h1>
+      <Titulo icono="dia">Panel de asistencia · Inspección</Titulo>
       <Mensajes error={faltaMigracion(error) ? "Falta activar la asistencia en la base de datos (archivo 0010_asistencia.sql)." : undefined} />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <SelectorFechas desde={desde} hasta={hasta} hoy={hoy} conDatos={conDatos} />
@@ -153,16 +154,16 @@ export default async function PanelDiarioPage({ searchParams }: { searchParams: 
           ["Atrasos", String(esRango ? totalAt : atrasos.length), "text-amber-700"],
           ["Alertas para verificar", String(esRango ? totalAl : alertas.length), "text-amber-600"],
         ].map(([t, v, c]) => (
-          <div key={t} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={t} className="rounded-2xl border-2 border-marca-100 bg-white p-4">
             <p className="text-xs font-medium uppercase text-slate-500">{t}</p><p className={`mt-1 text-2xl font-bold ${c}`}>{v}</p>
           </div>
         ))}
       </div>
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Cursos</h2>
+        <h2 className="font-semibold text-marca">Cursos</h2>
         <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
-          <table className="w-full table-fixed text-left text-sm">
+          <table className="w-full min-w-[620px] table-fixed text-left text-sm">
             <colgroup><col className="w-48" /><col /><col className="w-48" /><col className="w-14" /><col className="w-14" /><col className="w-14" /></colgroup>
             <thead className="bg-marca-50 text-xs text-slate-600">
               <tr><th className="px-3 py-2">Curso</th><th className="px-3 py-2">Figura / jornada</th><th className="px-3 py-2">{esRango ? "Días con registro" : "Asistencia registrada"}</th>
@@ -191,11 +192,11 @@ export default async function PanelDiarioPage({ searchParams }: { searchParams: 
 
       {esRango ? (
         <section className={tarjeta}>
-          <h2 className="font-semibold text-slate-900">Estudiantes con faltas, atrasos o alertas ({acumulado.length})</h2>
+          <h2 className="font-semibold text-marca">Estudiantes con faltas, atrasos o alertas ({acumulado.length})</h2>
           <p className="mt-1 text-sm text-slate-600">Ordenados de más a menos faltas injustificadas. Toca el curso para ver su mes día por día.</p>
           {!acumulado.length ? <p className="mt-2 text-sm text-slate-500">Nadie tiene faltas ni atrasos en este rango.</p> : (
             <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
-              <table className="w-full table-fixed text-left text-sm">
+              <table className="w-full min-w-[620px] table-fixed text-left text-sm">
                 <colgroup><col className="w-40" /><col className="w-10" /><col /><col className="w-14" /><col className="w-14" /><col className="w-14" /><col className="w-16" /></colgroup>
                 <thead className="bg-marca-50 text-xs text-slate-600">
                   <tr><th className="px-3 py-2">Curso</th><th className="px-1 py-2">N.º</th><th className="px-3 py-2">Estudiante</th>

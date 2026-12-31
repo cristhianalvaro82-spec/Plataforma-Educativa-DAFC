@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Icono from "@/components/Icono";
 
 const DIAS = ["L", "M", "M", "J", "V", "S", "D"];
 const aFecha = (f: string) => new Date(`${f}T12:00:00Z`);
@@ -40,17 +41,17 @@ export default function SelectorFechas({ desde, hasta, hoy, conDatos }: { desde:
   return (
     <div className="relative flex flex-wrap items-center gap-2" ref={caja}>
       <button type="button" onClick={() => setAbierto(!abierto)}
-        className="flex items-center gap-2 rounded-lg border-2 border-marca bg-white px-4 py-2 text-base font-semibold text-marca hover:bg-marca-50">
-        📅 <span className="first-letter:uppercase">{etiqueta}</span> <span className="text-sm">▾</span>
+        className="flex items-center gap-2 rounded-xl border-2 border-marca bg-white px-4 py-2 text-base font-bold text-marca hover:bg-marca-50">
+        <Icono nombre="planificacion" className="h-7 w-7" /> <span className="first-letter:uppercase">{etiqueta}</span> <span className="text-sm">▾</span>
       </button>
       {[["Hoy", hoy, hoy], ["Esta semana", lunes(hoy), hoy], ["Este mes", `${hoy.slice(0, 7)}-01`, hoy < finMes ? hoy : finMes]].map(([t, a, b]) => (
         <button key={t} type="button" onClick={() => ir(a, b)} className="rounded-full border border-marca-200 bg-white px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">{t}</button>
       ))}
       {abierto && (
-        <div className="absolute left-0 top-full z-40 mt-2 w-80 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
+        <div className="absolute left-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border-2 border-marca bg-white p-4 shadow-xl">
           <div className="flex items-center justify-between">
             <button type="button" onClick={() => mover(-1)} className="rounded px-2 py-1 text-marca hover:bg-marca-50">←</button>
-            <span className="font-semibold text-slate-800">{(() => { const t = largo(primero, { month: "long", year: "numeric" }); return t.charAt(0).toUpperCase() + t.slice(1); })()}</span>
+            <span className="titulo text-lg text-marca">{(() => { const t = largo(primero, { month: "long", year: "numeric" }); return t.charAt(0).toUpperCase() + t.slice(1); })()}</span>
             <button type="button" onClick={() => mover(1)} disabled={mes >= hoy.slice(0, 7)} className="rounded px-2 py-1 text-marca hover:bg-marca-50 disabled:opacity-30">→</button>
           </div>
           <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs">

@@ -38,11 +38,11 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Cabecera titulo="Cursos y asignaturas" texto="Año lectivo, cursos con sus paralelos y tutores, y las asignaturas de la institución." />
+      <Cabecera icono="cursos" titulo="Cursos y asignaturas" texto="Año lectivo, cursos con sus paralelos y tutores, y las asignaturas de la institución." />
       <Mensajes ok={ok} error={error} />
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Año lectivo</h2>
+        <h2 className="font-semibold text-marca">Año lectivo</h2>
         {anio ? (
           <>
             <p className="mt-1 text-sm text-slate-600">Trabajando en el año lectivo <b className="text-marca">{anio.nombre}</b>.</p>
@@ -86,7 +86,7 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
 
       {anio && (
         <section className={tarjeta}>
-          <h2 className="font-semibold text-slate-900">Cursos ({listaCursos.length})</h2>
+          <h2 className="font-semibold text-marca">Cursos ({listaCursos.length})</h2>
           <form action={crearCursos} className="mt-3 grid gap-3 sm:grid-cols-[1.2fr_1fr_1fr_1.2fr_auto]">
             <input type="hidden" name="anio" value={anio.id} />
             <select name="grado" required className={entrada} defaultValue="">
@@ -167,7 +167,7 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
 
       <section className={tarjeta}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-semibold text-slate-900">Asignaturas ({(asignaturas ?? []).length})</h2>
+          <h2 className="font-semibold text-marca">Asignaturas ({(asignaturas ?? []).length})</h2>
           <form action={cargarAsignaturasBase}>
             <button className={botonSecundario}>Cargar lista base de Bachillerato</button>
           </form>

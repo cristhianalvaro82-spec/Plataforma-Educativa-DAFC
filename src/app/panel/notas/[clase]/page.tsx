@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Titulo from "@/components/Titulo";
 import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { archivo, botonPrincipal, tarjeta } from "@/app/panel/gestion/Mensajes";
@@ -24,7 +25,7 @@ export default async function NotasClasePage({ params, searchParams }: {
     return (
       <Link key={String(v)} href={`?t=${v}`}
         className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${activa ? "bg-marca text-white" : "border border-marca-200 bg-white text-marca hover:bg-marca-50"}`}>
-        {texto}{typeof v === "number" && cerrado[v] ? " 🔒" : ""}
+        {texto}{typeof v === "number" && cerrado[v] ? " (cerrado)" : ""}
       </Link>
     );
   };
@@ -32,7 +33,7 @@ export default async function NotasClasePage({ params, searchParams }: {
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
       <Link href="/panel/notas" className="text-sm text-marca hover:underline">← Mis clases</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">{clase.asignatura}</h1>
+      <Titulo icono="notas">{clase.asignatura}</Titulo>
       <p className="text-sm text-slate-600">
         {nombreCurso(clase.curso)}{clase.curso.especialidad ? ` · ${clase.curso.especialidad}` : ""} · Jornada {clase.curso.jornada}
         {clase.docente ? ` · Docente: ${clase.docente}` : ""}
@@ -52,7 +53,7 @@ export default async function NotasClasePage({ params, searchParams }: {
         <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">Este curso todavía no tiene estudiantes en la nómina.</p>
       ) : vista === "anual" ? (
         <section className={tarjeta}>
-          <h2 className="font-semibold text-slate-900">Promedio anual</h2>
+          <h2 className="font-semibold text-marca">Promedio anual</h2>
           <p className="mt-1 text-sm text-slate-600">Promedio de los tres trimestres, con dos decimales sin redondear. En rojo, menos de {mostrar(NOTA_MINIMA)}.</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] table-fixed text-left text-sm">
@@ -84,14 +85,14 @@ export default async function NotasClasePage({ params, searchParams }: {
           <section className={tarjeta}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="font-semibold text-slate-900">{vista}.{vista === 2 ? "º" : "er"} trimestre</h2>
+                <h2 className="font-semibold text-marca">{vista}.{vista === 2 ? "º" : "er"} trimestre</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Nota = promedio de insumos × {pesos.insumos} % + proyecto × {pesos.proyecto} % + examen × {pesos.examen} %. En rojo, menos de {mostrar(NOTA_MINIMA)}.
                 </p>
               </div>
               {cerrado[vista] && (
                 <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">
-                  🔒 Trimestre cerrado. {d.corrige ? "Puedes corregir; cada cambio queda registrado." : "Para corregir una nota, pídelo al Vicerrectorado."}
+                  Trimestre cerrado. {d.corrige ? "Puedes corregir; cada cambio queda registrado." : "Para corregir una nota, pídelo al Vicerrectorado."}
                 </p>
               )}
             </div>
@@ -116,14 +117,14 @@ export default async function NotasClasePage({ params, searchParams }: {
           </section>
 
           <section className={tarjeta}>
-            <h2 className="font-semibold text-slate-900">Trabajar en Excel</h2>
+            <h2 className="font-semibold text-marca">Trabajar en Excel</h2>
             <p className="mt-1 text-sm text-slate-600">
               Descarga la lista del curso con las notas que ya tiene, complétala en Excel y súbela aquí. Tiene las columnas de insumos que fijó la institución.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Descargar href={`/panel/notas/${clase.id}/excel?t=${vista}`}
                 className="rounded-lg border-2 border-marca bg-white px-4 py-2 text-sm font-semibold text-marca hover:bg-marca hover:text-white">
-                ⬇ Descargar Excel del {vista}.{vista === 2 ? "º" : "er"} trimestre
+                Descargar Excel del {vista}.{vista === 2 ? "º" : "er"} trimestre
               </Descargar>
             </div>
             {d.puedeEditar(vista) && (

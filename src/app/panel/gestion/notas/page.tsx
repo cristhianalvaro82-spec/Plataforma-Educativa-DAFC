@@ -40,7 +40,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Cabecera titulo="Notas" texto="Porcentajes de la evaluación, cierre de trimestres y registro de correcciones." />
+      <Cabecera icono="trimestres" titulo="Trimestres y notas" texto="Porcentajes de la evaluación, cierre de trimestres y registro de correcciones." />
       <Mensajes ok={ok} error={error} />
       {errPesos && (
         <p className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -49,7 +49,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
       )}
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Cómo se calcula la nota del trimestre</h2>
+        <h2 className="font-semibold text-marca">Cómo se calcula la nota del trimestre</h2>
         <p className="mt-1 text-sm text-slate-600">
           Según el Instructivo de Evaluación Estudiantil: 70 % formativa (insumos) y 30 % sumativa. Cómo se reparte el 30 % lo decide la institución.
           Las notas van con dos decimales, sin redondear.
@@ -65,7 +65,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
       </section>
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Número de insumos por trimestre</h2>
+        <h2 className="font-semibold text-marca">Número de insumos por trimestre</h2>
         <p className="mt-1 text-sm text-slate-600">
           Es igual para todas las asignaturas. Los docentes no lo pueden cambiar; solo el administrador o el Vicerrectorado.
         </p>
@@ -78,7 +78,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
       </section>
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Trimestres{anio ? ` del año lectivo ${anio.nombre}` : ""}</h2>
+        <h2 className="font-semibold text-marca">Trimestres{anio ? ` del año lectivo ${anio.nombre}` : ""}</h2>
         <p className="mt-1 text-sm text-slate-600">
           Al cerrar un trimestre, los docentes ya no pueden cambiar sus notas. El administrador y el Vicerrectorado sí pueden corregir, y cada corrección queda registrada abajo.
         </p>
@@ -89,7 +89,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
               return (
                 <div key={n} className={`rounded-lg border p-4 ${t?.cerrado ? "border-slate-300 bg-slate-50" : "border-green-200 bg-green-50"}`}>
                   <p className="font-semibold text-slate-900">{n}.{n === 2 ? "º" : "er"} trimestre</p>
-                  <p className="text-sm text-slate-600">{t?.cerrado ? `🔒 Cerrado el ${new Date(t.cerrado_en!).toLocaleDateString("es-EC", { timeZone: "America/Guayaquil" })}` : "Abierto para los docentes"}</p>
+                  <p className="text-sm text-slate-600">{t?.cerrado ? `Cerrado el ${new Date(t.cerrado_en!).toLocaleDateString("es-EC", { timeZone: "America/Guayaquil" })}` : "Abierto para los docentes"}</p>
                   <form action={cambiarTrimestre} className="mt-3">
                     <input type="hidden" name="anio" value={anio.id} />
                     <input type="hidden" name="numero" value={n} />
@@ -107,7 +107,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
 
       <section className={tarjeta}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold text-slate-900">Registro de cambios de notas</h2>
+          <h2 className="font-semibold text-marca">Registro de cambios de notas</h2>
           <Link href={todos ? "?" : "?todos=1"} className="text-sm text-marca hover:underline">
             {todos ? "Ver solo correcciones con trimestre cerrado" : "Ver todos los cambios recientes"}
           </Link>

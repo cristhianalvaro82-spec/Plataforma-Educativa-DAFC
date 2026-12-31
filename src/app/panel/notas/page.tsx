@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Cuadro from "@/components/Cuadro";
+import Titulo from "@/components/Titulo";
 import { ROLES, contextoGestion } from "@/lib/datos/gestion";
 import { GRADOS } from "@/lib/datos/catalogos";
 import Mensajes from "@/app/panel/gestion/Mensajes";
@@ -36,33 +38,27 @@ export default async function NotasPage({ searchParams }: { searchParams: Promis
     }
     return (
       <section className="mt-6">
-        <h2 className="text-lg font-semibold text-slate-900">{titulo}</h2>
+        <h2 className="text-lg font-semibold text-marca">{titulo}</h2>
         <div className="mt-3 grid gap-4">
           {[...porCurso.values()].map((cs) => {
             const cu = cs[0].cursos!;
             return (
-              <div key={cu.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div key={cu.id} className="rounded-2xl border-2 border-marca-100 bg-white p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-slate-900">{nombreCurso(cu)}
+                  <h3 className="font-semibold text-marca">{nombreCurso(cu)}
                     <span className="ml-2 text-sm font-normal text-slate-500">{cu.especialidad ? `${cu.especialidad} · ` : ""}Jornada {cu.jornada}</span>
                   </h3>
                   {(cu.tutor_id === user.id || veTodo) && (
                     <Link href={`/panel/notas/curso/${cu.id}`}
                       className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
-                      📄 Notas del curso y boletines
+                      Notas del curso y boletines
                     </Link>
                   )}
                 </div>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
                   {cs.map((c) => (
-                    <Link key={c.id} href={`/panel/notas/${c.id}`}
-                      className="flex items-center justify-between rounded-lg border border-marca-200 bg-white px-3 py-2.5 hover:border-marca hover:bg-marca-50">
-                      <span>
-                        <span className="block text-sm font-semibold text-marca">{c.asignaturas?.nombre}</span>
-                        {conDocente && <span className="block text-xs text-slate-500">{c.perfiles ? `${c.perfiles.apellidos} ${c.perfiles.nombres}` : ""}</span>}
-                      </span>
-                      <span className="text-marca">→</span>
-                    </Link>
+                    <Cuadro key={c.id} href={`/panel/notas/${c.id}`} icono="materia" titulo={c.asignaturas?.nombre ?? "Asignatura"}
+                      texto={conDocente && c.perfiles ? `${c.perfiles.apellidos} ${c.perfiles.nombres}` : undefined} />
                   ))}
                 </div>
               </div>
@@ -76,7 +72,7 @@ export default async function NotasPage({ searchParams }: { searchParams: Promis
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <Link href="/panel" className="text-sm text-marca hover:underline">← Panel</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">Notas</h1>
+      <Titulo icono="notas">Notas</Titulo>
       <p className="mt-1 text-slate-600">Elige la asignatura y el curso para registrar o revisar notas{anio ? ` del año lectivo ${anio.nombre}` : ""}.</p>
       <Mensajes ok={ok} error={error} />
       {!anio ? (

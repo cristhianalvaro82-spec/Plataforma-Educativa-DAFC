@@ -98,7 +98,7 @@ export default function FormularioIngreso({ url, clave }: { url: string; clave: 
       <p className="text-sm font-medium text-slate-500">{SUBTITULO_SITIO}</p>
       <p className="mt-4 text-slate-600">{modo === "ingresar" ? "Ingresa con tu cuenta" : modo === "registro" ? "Crea tu cuenta docente" : "Recupera tu contraseña"}</p>
 
-      <form onSubmit={enviar} autoComplete="on" className="mt-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <form onSubmit={enviar} autoComplete="on" className="mt-6 grid gap-3 rounded-2xl border-2 border-marca-100 bg-white p-5">
         {modo === "registro" && (
           <div className="grid grid-cols-2 gap-3">
             <input required autoComplete="given-name" className={campo} placeholder="Nombres" value={f.nombres} onChange={set("nombres")} />
