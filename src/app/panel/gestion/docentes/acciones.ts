@@ -19,7 +19,7 @@ export async function invitarDocente(f: FormData) {
   });
   if (error) volver(RUTA, "error", /duplicate|unique/i.test(error.message) ? "Ese correo ya fue invitado." : explicar(error.message));
   revalidatePath(RUTA);
-  volver(RUTA, "ok", `Invitación lista para ${correo}. Cuando cree su cuenta con ese correo, entrará directamente.`);
+  volver(RUTA, "ok", `Invitación lista para ${correo}. Ahora avísale (por ejemplo por WhatsApp) que entre a plataforma-educativa-dafc.vercel.app, toque «Crear cuenta» con ese mismo correo y abra el mensaje de confirmación que le llegará.`);
 }
 
 export async function anularInvitacion(f: FormData) {

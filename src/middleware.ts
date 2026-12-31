@@ -19,6 +19,12 @@ export async function middleware(request: NextRequest) {
     },
   });
 
+  // Enlaces de confirmación que llegan a / o /panel con ?code=… (antiguos o sin URL permitida)
+  if (["/", "/panel"].includes(request.nextUrl.pathname) && request.nextUrl.searchParams.has("code")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/confirmar";
+    return NextResponse.redirect(url);
+  }
   const { data: { user } } = await supabase.auth.getUser();
   if (!user && request.nextUrl.pathname.startsWith("/panel")) {
     const url = request.nextUrl.clone();

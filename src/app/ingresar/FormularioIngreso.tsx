@@ -13,8 +13,13 @@ export default function FormularioIngreso({ url, clave }: { url: string; clave: 
   const [f, setF] = useState({ nombres: "", apellidos: "", correo: "", clave: "" });
   const [mensaje, setMensaje] = useState<{ tipo: "error" | "ok"; texto: string } | null>(null);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("motivo") === "sesion")
+    const motivo = new URLSearchParams(window.location.search).get("motivo");
+    if (motivo === "sesion")
       setMensaje({ tipo: "error", texto: "Tu sesión no se pudo abrir en el panel. Vuelve a ingresar; si se repite, avísame." });
+    else if (motivo === "confirmado")
+      setMensaje({ tipo: "ok", texto: "Tu correo quedó confirmado. Ahora ingresa con tu correo y tu contraseña." });
+    else if (motivo === "vencido")
+      setMensaje({ tipo: "error", texto: "El enlace del correo ya venció o ya fue usado. Intenta ingresar; si no puedes, usa “¿Olvidaste tu contraseña?”." });
   }, []);
   const [cargando, setCargando] = useState(false);
   const [recordar, setRecordar] = useState(true);
@@ -68,7 +73,7 @@ export default function FormularioIngreso({ url, clave }: { url: string; clave: 
           password: f.clave,
           options: {
             data: { nombres: f.nombres, apellidos: f.apellidos },
-            emailRedirectTo: `${window.location.origin}/panel`,
+            emailRedirectTo: `${window.location.origin}/auth/confirmar`,
           },
         });
         if (error) setMensaje({ tipo: "error", texto: error.message });
