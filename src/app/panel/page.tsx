@@ -1,3 +1,4 @@
+import Etiqueta from "@/components/Etiqueta";
 import { redirect } from "next/navigation";
 import { clienteServidor } from "@/lib/supabase/server";
 import { leerConfigSupabase } from "@/lib/supabase/config";
@@ -61,9 +62,9 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
           <h2 className="font-semibold text-marca">¿Cómo te llamas?</h2>
           <p className="mt-1 text-sm text-slate-600">Tu nombre aparecerá en el saludo y en los documentos.</p>
           <form action={guardarNombre} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-            <input name="nombres" required placeholder="Nombres" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <input name="apellidos" required placeholder="Apellidos" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <button className="rounded-lg bg-marca px-4 py-2 text-sm font-medium text-white hover:bg-marca-oscuro">Guardar</button>
+            <Etiqueta texto="Nombres"><input name="nombres" required className="rounded-lg border border-slate-300 px-3 py-2 text-sm" /></Etiqueta>
+            <Etiqueta texto="Apellidos"><input name="apellidos" required className="rounded-lg border border-slate-300 px-3 py-2 text-sm" /></Etiqueta>
+            <button className="self-end rounded-lg bg-marca px-4 py-2 text-sm font-medium text-white hover:bg-marca-oscuro">Guardar</button>
           </form>
         </section>
       )}
@@ -81,10 +82,10 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
             Quien la registra queda como administrador y luego invita a los demás docentes.
           </p>
           <form action={crearInstitucion} className="mt-4 grid gap-3 sm:grid-cols-[1fr_160px_auto]">
-            <input name="nombre" required placeholder="Nombre de la unidad educativa"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <input name="amie" placeholder="Código AMIE" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <button className="rounded-lg bg-marca px-4 py-2 text-sm font-medium text-white hover:bg-marca-oscuro">Registrar</button>
+            <Etiqueta texto="Nombre de la unidad educativa"><input name="nombre" required
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm" /></Etiqueta>
+            <Etiqueta texto="Código AMIE"><input name="amie" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" /></Etiqueta>
+            <button className="self-end rounded-lg bg-marca px-4 py-2 text-sm font-medium text-white hover:bg-marca-oscuro">Registrar</button>
           </form>
         </section>
       ) : (

@@ -1,12 +1,13 @@
 "use client";
 
+import Etiqueta from "@/components/Etiqueta";
 import { useState } from "react";
 import Link from "next/link";
 import { telefonoValido } from "@/lib/telefono";
 import { clienteNavegador } from "@/lib/supabase/client";
 import type { Autoridad, Institucion } from "@/lib/datos/institucion";
 
-const campo = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-marca disabled:bg-slate-50";
+const campo = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-marca disabled:bg-slate-50";
 const CARGOS = ["Rector/a", "Vicerrector/a", "Inspector/a General"];
 
 export default function FormularioInstitucion(props: {
@@ -67,24 +68,24 @@ export default function FormularioInstitucion(props: {
       <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
         <h2 className="mb-3 font-semibold text-marca">Datos de la unidad educativa</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <input disabled={d} className={`${campo} sm:col-span-2`} placeholder="Nombre" value={v("nombre")} onChange={set("nombre")} required />
-          <input disabled={d} className={campo} placeholder="Código AMIE" value={v("codigo_amie")} onChange={set("codigo_amie")} />
-          <select disabled={d} className={campo} value={v("sostenimiento")} onChange={set("sostenimiento")}>
-            <option value="">Sostenimiento</option>
+          <Etiqueta texto="Nombre" className="sm:col-span-2"><input disabled={d} className={campo} value={v("nombre")} onChange={set("nombre")} required /></Etiqueta>
+          <Etiqueta texto="Código AMIE"><input disabled={d} className={campo} value={v("codigo_amie")} onChange={set("codigo_amie")} /></Etiqueta>
+          <Etiqueta texto="Sostenimiento"><select disabled={d} className={campo} value={v("sostenimiento")} onChange={set("sostenimiento")}>
+            <option value="">Elegir</option>
             <option value="fiscal">Fiscal</option>
             <option value="fiscomisional">Fiscomisional</option>
             <option value="municipal">Municipal</option>
             <option value="particular">Particular</option>
-          </select>
-          <input disabled={d} className={campo} placeholder="Zona" value={v("zona")} onChange={set("zona")} />
-          <input disabled={d} className={campo} placeholder="Distrito" value={v("distrito")} onChange={set("distrito")} />
-          <input disabled={d} className={campo} placeholder="Circuito" value={v("circuito")} onChange={set("circuito")} />
-          <input disabled={d} className={campo} placeholder="Provincia" value={v("provincia")} onChange={set("provincia")} />
-          <input disabled={d} className={campo} placeholder="Cantón" value={v("canton")} onChange={set("canton")} />
-          <input disabled={d} className={campo} placeholder="Teléfono (opcional)" value={v("telefono")} onChange={set("telefono")} />
-          <input disabled={d} className={`${campo} sm:col-span-2`} placeholder="Dirección" value={v("direccion")} onChange={set("direccion")} />
-          <input disabled={d} className={campo} placeholder="Correo institucional" value={v("correo")} onChange={set("correo")} />
-          <input disabled={d} className={campo} placeholder="Lema (opcional)" value={v("lema")} onChange={set("lema")} />
+          </select></Etiqueta>
+          <Etiqueta texto="Zona"><input disabled={d} className={campo} value={v("zona")} onChange={set("zona")} /></Etiqueta>
+          <Etiqueta texto="Distrito"><input disabled={d} className={campo} value={v("distrito")} onChange={set("distrito")} /></Etiqueta>
+          <Etiqueta texto="Circuito"><input disabled={d} className={campo} value={v("circuito")} onChange={set("circuito")} /></Etiqueta>
+          <Etiqueta texto="Provincia"><input disabled={d} className={campo} value={v("provincia")} onChange={set("provincia")} /></Etiqueta>
+          <Etiqueta texto="Cantón"><input disabled={d} className={campo} value={v("canton")} onChange={set("canton")} /></Etiqueta>
+          <Etiqueta texto="Teléfono (opcional)"><input disabled={d} className={campo} value={v("telefono")} onChange={set("telefono")} /></Etiqueta>
+          <Etiqueta texto="Dirección" className="sm:col-span-2"><input disabled={d} className={campo} value={v("direccion")} onChange={set("direccion")} /></Etiqueta>
+          <Etiqueta texto="Correo institucional"><input disabled={d} className={campo} value={v("correo")} onChange={set("correo")} /></Etiqueta>
+          <Etiqueta texto="Lema (opcional)"><input disabled={d} className={campo} value={v("lema")} onChange={set("lema")} /></Etiqueta>
         </div>
       </section>
 
@@ -111,12 +112,12 @@ export default function FormularioInstitucion(props: {
         <p className="mb-3 text-sm text-slate-500">Se usan en las firmas de oficios, actas y planificaciones.</p>
         <div className="grid gap-3">
           {autoridades.map((a, i) => (
-            <div key={a.cargo} className="grid grid-cols-[140px_90px_1fr] items-center gap-3">
-              <span className="text-sm font-medium text-slate-700">{a.cargo}</span>
-              <input disabled={d} className={campo} placeholder="Título" value={a.titulo}
-                onChange={(e) => setAutoridades(autoridades.map((x, j) => (j === i ? { ...x, titulo: e.target.value } : x)))} />
-              <input disabled={d} className={campo} placeholder="Nombre completo" value={a.nombre}
-                onChange={(e) => setAutoridades(autoridades.map((x, j) => (j === i ? { ...x, nombre: e.target.value } : x)))} />
+            <div key={a.cargo} className="grid grid-cols-[90px_1fr] items-end gap-3 sm:grid-cols-[150px_90px_1fr]">
+              <span className="col-span-2 font-bold text-marca sm:col-span-1 sm:pb-2">{a.cargo}</span>
+              <Etiqueta texto="Título"><input disabled={d} className={campo} value={a.titulo}
+                onChange={(e) => setAutoridades(autoridades.map((x, j) => (j === i ? { ...x, titulo: e.target.value } : x)))} /></Etiqueta>
+              <Etiqueta texto="Nombre completo"><input disabled={d} className={campo} value={a.nombre}
+                onChange={(e) => setAutoridades(autoridades.map((x, j) => (j === i ? { ...x, nombre: e.target.value } : x)))} /></Etiqueta>
             </div>
           ))}
         </div>
