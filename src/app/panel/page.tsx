@@ -2,17 +2,17 @@ import { redirect } from "next/navigation";
 import { clienteServidor } from "@/lib/supabase/server";
 import { leerConfigSupabase } from "@/lib/supabase/config";
 import Cuadro from "@/components/Cuadro";
-import Icono, { type NombreIcono } from "@/components/Icono";
 import { NOMBRE_ROL } from "@/lib/datos/gestion";
 import { seccionesGestion } from "@/lib/datos/secciones";
 import { VEN_TODO } from "@/lib/notas/datos";
+import FiltroRol from "./FiltroRol";
 import ControlSesion from "./ControlSesion";
 import { crearInstitucion, guardarNombre } from "./acciones";
 
 export const dynamic = "force-dynamic";
 
-export default async function PanelPage({ searchParams }: { searchParams: Promise<{ error?: string; ok?: string }> }) {
-  const { error: errorMsg, ok: okMsg } = await searchParams;
+export default async function PanelPage({ searchParams }: { searchParams: Promise<{ error?: string; ok?: string; rol?: string }> }) {
+  const { error: errorMsg, ok: okMsg, rol } = await searchParams;
   const cfg = leerConfigSupabase();
   if (!cfg.configurado) redirect("/ingresar");
   const supabase = await clienteServidor();
@@ -33,6 +33,9 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
     porInstitucion.set(f.id, { nombre: f.nombre, amie: f.codigo_amie, roles: f.roles ?? [] });
   }
   const faltaActualizar = !!errorInst;
+  const misRoles = [...new Set([...porInstitucion.values()].flatMap((i) => i.roles))];
+  // Filtro de vista: muestra solo los cuadros de uno de sus propios roles. No cambia permisos.
+  const rolVisto = misRoles.length > 1 && rol && misRoles.includes(rol) ? rol : null;
 
   return (
     <main>
@@ -42,13 +45,7 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
           <div className="min-w-0 self-center py-7 sm:py-10">
             <h1 className="text-3xl leading-none sm:text-5xl">Hola, {nombres || nombreCompleto || "docente"}</h1>
             <p className="mt-2 text-base text-marca-100 sm:text-lg">¿Qué necesitas hacer hoy?</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {[...new Set([...porInstitucion.values()].flatMap((i) => i.roles))].map((r) => (
-                <span key={r} className="flex items-center gap-2 rounded-xl bg-white py-1.5 pl-2.5 pr-3.5 text-sm font-bold text-marca">
-                  {r in NOMBRE_ROL && <Icono nombre={r as NombreIcono} />}{NOMBRE_ROL[r] ?? r}
-                </span>
-              ))}
-            </div>
+            <FiltroRol roles={misRoles} actual={rolVisto} />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/docentes.png" alt="" className="-mb-24 w-32 shrink-0 self-start pt-3 sm:-mb-40 sm:mr-8 sm:w-60" />
@@ -93,15 +90,16 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
       ) : (
         <>
           {[...porInstitucion.entries()].map(([id, i]) => {
-            const gestion = seccionesGestion(i.roles);
+            const roles = rolVisto ? i.roles.filter((r) => r === rolVisto) : i.roles;
+            const gestion = seccionesGestion(roles);
             return (
               <div key={id}>
                 {porInstitucion.size > 1 && <p className="mt-8 font-bold text-slate-700">{i.nombre}{i.amie && ` · AMIE ${i.amie}`}</p>}
-                <h2 className="mt-8 text-2xl text-marca">Mi trabajo diario</h2>
+                <h2 className="mt-8 text-2xl text-marca">{rolVisto ? `Mi trabajo como ${NOMBRE_ROL[rolVisto] ?? rolVisto}` : "Mi trabajo diario"}</h2>
                 <div className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
                   <Cuadro tamano="grande" href="/panel/asistencia" icono="asistencia" titulo="Asistencia" texto="Tomar lista y ver el mes" />
                   <Cuadro tamano="grande" href="/panel/notas" icono="notas" titulo="Notas" texto="Insumos, proyecto y examen" />
-                  {i.roles.some((r) => VEN_TODO.includes(r)) && (
+                  {roles.some((r) => VEN_TODO.includes(r)) && (
                     <Cuadro tamano="grande" href="/panel/asistencia/diario" icono="dia" titulo="Panel del día" texto="Ausentes, atrasos y alertas" />
                   )}
                   <Cuadro tamano="grande" href="/membrete" icono="oficios" titulo="Oficios" texto="Word con hoja membretada" />
