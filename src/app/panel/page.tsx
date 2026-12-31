@@ -121,6 +121,13 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
                 </span>
                 <span>→</span>
               </Link>
+              <Link href="/panel/asistencia" className="mt-3 flex items-center justify-between rounded-lg border-2 border-marca bg-white px-4 py-3 text-marca hover:bg-marca-50">
+                <span>
+                  <span className="block text-sm font-semibold">Asistencia</span>
+                  <span className="block text-xs text-slate-500">Tomar asistencia, reporte mensual y panel del día</span>
+                </span>
+                <span>→</span>
+              </Link>
               {!i.roles.includes("administrador") && i.roles.some((r) => ["inspeccion", "dece", "vicerrectorado", "autoridad"].includes(r)) && (
                 <Link href="/panel/gestion/estudiantes" className="mt-5 block rounded-lg border border-marca-200 bg-white px-3 py-3 hover:bg-marca-50">
                   <span className="block text-sm font-semibold text-marca">Estudiantes</span>
