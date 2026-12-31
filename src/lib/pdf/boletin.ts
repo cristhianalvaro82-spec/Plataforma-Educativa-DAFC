@@ -129,15 +129,14 @@ export async function crearBoletines(d: DatosBoletin, boletines: Boletin[]): Pro
       p.drawText("Notas aún no certificadas por el tutor del curso.", { x: x0, y, size: 7.5, font: negrita, color: ROJO });
     }
 
-    // Firmas a mano: tutor y representante.
+    // Firma a mano del tutor, centrada.
     const yf = Math.min(y - 85, py(1150));
     const firma = (cx: number, nombre: string, cargo: string) => {
       p.drawLine({ start: { x: cx - 95, y: yf }, end: { x: cx + 95, y: yf }, thickness: 0.7, color: rgb(0, 0, 0) });
       if (nombre) centrado(p, cabe(nombre, negrita, 8.5, 200), yf - 12, negrita, 8.5, rgb(0, 0, 0), cx);
       centrado(p, cargo, yf - (nombre ? 23 : 12), normal, 8, GRIS, cx);
     };
-    firma(x0 + ancho * 0.25, d.tutor, "TUTOR/A DEL CURSO");
-    firma(x0 + ancho * 0.75, "", "REPRESENTANTE LEGAL");
+    firma(A4[0] / 2, d.tutor, "TUTOR/A DEL CURSO");
 
     // Pie de la hoja oficial (dirección del Ministerio).
     let yp = py(1312);
