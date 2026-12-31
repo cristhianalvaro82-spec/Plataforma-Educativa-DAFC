@@ -9,6 +9,7 @@ const TARJETAS = [
   ["/panel/gestion/cursos", "Cursos y asignaturas", "Año lectivo, paralelos, tutores y materias", ["administrador", "vicerrectorado"]],
   ["/panel/gestion/distribucion", "Distribución", "Qué docente da cada asignatura", ["administrador", "vicerrectorado"]],
   ["/panel/gestion/estudiantes", "Estudiantes", "Nóminas por curso y fichas con madre, padre y representante", ["administrador", "inspeccion", "dece", "vicerrectorado", "autoridad"]],
+  ["/panel/gestion/notas", "Notas", "Número de insumos, porcentajes, cierre de trimestres y correcciones", ["administrador", "vicerrectorado"]],
 ] as const;
 
 export default async function GestionPage() {

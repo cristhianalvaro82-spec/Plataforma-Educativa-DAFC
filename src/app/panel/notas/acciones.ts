@@ -7,6 +7,13 @@ import { leerFilas } from "@/lib/excel";
 import { leerNota } from "@/lib/notas/calculo";
 
 const texto = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+
+/** Insumos que fijó la institución (por defecto 3). */
+async function insumosInstitucion() {
+  const { supabase, inst } = await contextoGestion(ROLES);
+  const { data } = await supabase.from("instituciones").select("num_insumos").eq("id", inst.id).maybeSingle();
+  return Math.min(15, Math.max(1, Number(data?.num_insumos) || 3));
+}
 type Fila = { clase_id: string; estudiante_id: string; trimestre: number; tipo: string; indice: number; nota: number };
 type Clave = Omit<Fila, "nota">;
 
@@ -40,7 +47,7 @@ export async function guardarNotas(f: FormData) {
   const trimestre = Number(texto(f, "trimestre"));
   const ruta = `/panel/notas/${clase}?t=${trimestre}`;
   if (![1, 2, 3].includes(trimestre)) volver("/panel/notas", "error", "Trimestre no válido.");
-  const numInsumos = Math.min(30, Math.max(0, Number(texto(f, "insumos")) || 0));
+  const numInsumos = Math.min(30, Math.max(0, Number(texto(f, "insumos")) || 0)); // columnas que se mostraban
   const poner: Fila[] = [], quitar: Clave[] = [], malas: string[] = [];
   for (const [k, v] of f.entries()) {
     const m = k.match(/^n\|([0-9a-f-]{36})\|(i|p|e)\|(\d+)$/);
@@ -77,9 +84,12 @@ export async function importarNotas(f: FormData) {
   const col = (re: RegExp) => enc.findIndex((c) => re.test(c));
   const iCed = col(/cedula|c\.i/), iNom = col(/apellido|nombre/), iProy = col(/proyecto/), iExam = col(/examen|prueba/);
   // Insumos: columnas que dicen "insumo", o si no, todas las que están entre el nombre y el proyecto.
+  const maxIns = await insumosInstitucion();
   let iIns = enc.map((c, i) => (/insumo|aporte|tarea|leccion|taller/.test(c) && !/promedio|referencia|nota|total/.test(c) ? i : -1)).filter((i) => i >= 0);
   if (!iIns.length) iIns = enc.map((_, i) => i).filter((i) => i > iNom && (iProy < 0 || i < iProy) && (iExam < 0 || i < iExam) && !/promedio|nota|total/.test(enc[i]));
 
+  const sobran = Math.max(0, iIns.length - maxIns);
+  iIns = iIns.slice(0, maxIns);
   const { data: c } = await supabase.from("clases").select("curso_id").eq("id", clase).maybeSingle();
   if (!c) volver("/panel/notas", "error", "No encontré esa clase.");
   const { data: mats } = await supabase.from("matriculas").select("estudiantes(id, cedula, apellidos, nombres)").eq("curso_id", c!.curso_id);
@@ -115,7 +125,23 @@ export async function importarNotas(f: FormData) {
   revalidatePath(`/panel/notas/${clase}`);
   const avisos = [
     noEncontrados.length ? `No están en este curso: ${noEncontrados.slice(0, 6).join(", ")}${noEncontrados.length > 6 ? "…" : ""}.` : "",
+    sobran ? `El Excel traía ${sobran} columna(s) de insumos de más; solo se usaron las primeras ${maxIns}.` : "",
     malas.length ? `Notas no válidas (deben ir de 0 a 10): ${malas.slice(0, 6).join("; ")}.` : "",
   ].filter(Boolean).join(" ");
   volver(ruta, avisos ? "error" : "ok", `Se cargaron ${poner.length} notas del Excel.${avisos ? " " + avisos : ""}`);
+}
+
+/** Borra un insumo extra (columna y notas). Solo administrador o Vicerrectorado. */
+export async function quitarInsumo(f: FormData) {
+  const { supabase } = await contextoGestion(["administrador", "vicerrectorado"]);
+  const clase = texto(f, "clase");
+  const trimestre = Number(texto(f, "trimestre"));
+  const indice = Number(texto(f, "indice"));
+  const ruta = `/panel/notas/${clase}?t=${trimestre}`;
+  if (indice <= (await insumosInstitucion())) volver(ruta, "error", "Ese insumo es parte de los que fijó la institución; no se puede quitar aquí.");
+  const { error } = await supabase.from("notas").delete().eq("clase_id", clase).eq("trimestre", trimestre).eq("tipo", "insumo").eq("indice", indice);
+  if (error) volver(ruta, "error", explicar(error.message));
+  await supabase.from("insumos").delete().eq("clase_id", clase).eq("trimestre", trimestre).eq("indice", indice);
+  revalidatePath(`/panel/notas/${clase}`);
+  volver(ruta, "ok", `Insumo ${indice} quitado.`);
 }

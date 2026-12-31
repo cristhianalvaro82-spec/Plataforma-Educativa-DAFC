@@ -19,7 +19,7 @@ function Valor({ n }: { n: number | null }) {
 
 /** Tabla editable de notas de un trimestre; calcula promedios mientras se escribe. */
 export default function TablaNotas(p: Props) {
-  const [cols, setCols] = useState(Math.max(p.numInsumos, 3));
+  const cols = p.numInsumos;
   const inicial = useMemo(() => {
     const v: Record<string, string> = {};
     for (const e of p.estudiantes) {
@@ -112,15 +112,10 @@ export default function TablaNotas(p: Props) {
           <button className="rounded-lg bg-marca px-5 py-2 text-sm font-semibold text-white hover:bg-marca-oscuro">
             Guardar notas{cambiados ? ` (${cambiados} cambios)` : ""}
           </button>
-          {cols < 30 && (
-            <button type="button" onClick={() => setCols(cols + 1)}
-              className="rounded-lg border-2 border-marca-200 bg-white px-3 py-1.5 text-sm font-medium text-marca hover:border-marca hover:bg-marca-50">
-              + Agregar insumo
-            </button>
-          )}
           <span className="text-xs text-slate-500">Escribe notas de 0 a 10 (8,5 o 8.5). Se guardan con dos decimales, sin redondear.</span>
         </div>
       )}
     </form>
   );
 }
+

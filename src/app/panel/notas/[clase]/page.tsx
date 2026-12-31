@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Mensajes, { archivo, botonPrincipal, tarjeta } from "@/app/panel/gestion/Mensajes";
 import { cargarClase, nombreCurso } from "@/lib/notas/datos";
 import { mostrar, notaTrimestre, promedioAnual, NOTA_MINIMA } from "@/lib/notas/calculo";
-import { importarNotas } from "../acciones";
+import { importarNotas, quitarInsumo } from "../acciones";
+import BotonConfirmar from "@/app/panel/gestion/BotonConfirmar";
 import TablaNotas from "./TablaNotas";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export default async function NotasClasePage({ params, searchParams }: {
   const { t, ok, error } = await searchParams;
   const d = await cargarClase(claseId);
   if (!d) notFound();
-  const { clase, estudiantes, porTrim, numInsumos, nombresInsumos, cerrado, pesos } = d;
+  const { clase, estudiantes, porTrim, numInsumos, nombresInsumos, cerrado, pesos, insumosInst, extras } = d;
   const vista = t === "anual" ? "anual" : [1, 2, 3].includes(Number(t)) ? Number(t) : 1;
   const pestana = (v: number | "anual", texto: string) => {
     const activa = vista === v;
@@ -97,12 +98,26 @@ export default async function NotasClasePage({ params, searchParams }: {
               <TablaNotas key={`${vista}-${numInsumos[vista]}`} clase={clase.id} trimestre={vista} estudiantes={estudiantes}
                 notas={porTrim[vista]} numInsumos={numInsumos[vista]} nombres={nombresInsumos[vista]} pesos={pesos} editable={d.puedeEditar(vista)} />
             </div>
+            {extras[vista] > 0 && (
+              <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                La institución usa {insumosInst} insumos, pero aquí hay notas en {extras[vista] === 1 ? "un insumo extra" : `${extras[vista]} insumos extra`}.
+                {d.corrige ? " Si fue una prueba, puedes quitarlo:" : " El administrador o el Vicerrectorado pueden quitarlo."}
+                {d.corrige && Array.from({ length: extras[vista] }, (_, k) => insumosInst + k + 1).map((i) => (
+                  <form key={i} action={quitarInsumo} className="mt-2">
+                    <input type="hidden" name="clase" value={clase.id} />
+                    <input type="hidden" name="trimestre" value={vista} />
+                    <input type="hidden" name="indice" value={i} />
+                    <BotonConfirmar pregunta={`¿Borrar el insumo ${i} y sus notas?`}>Quitar insumo {i}</BotonConfirmar>
+                  </form>
+                ))}
+              </div>
+            )}
           </section>
 
           <section className={tarjeta}>
             <h2 className="font-semibold text-slate-900">Trabajar en Excel</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Descarga la lista del curso con las notas que ya tiene, complétala en Excel y súbela aquí. Puedes agregar más columnas de insumos.
+              Descarga la lista del curso con las notas que ya tiene, complétala en Excel y súbela aquí. Tiene las columnas de insumos que fijó la institución.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <a download href={`/panel/notas/${clase.id}/excel?t=${vista}`}

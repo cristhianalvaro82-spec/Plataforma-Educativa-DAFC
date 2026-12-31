@@ -3,7 +3,7 @@ import { contextoGestion } from "@/lib/datos/gestion";
 import Mensajes, { Cabecera, entrada, botonPrincipal, tarjeta } from "../Mensajes";
 import BotonConfirmar from "../BotonConfirmar";
 import { mostrar } from "@/lib/notas/calculo";
-import { cambiarTrimestre, guardarPesos } from "./acciones";
+import { cambiarTrimestre, guardarNumInsumos, guardarPesos } from "./acciones";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +17,7 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
     supabase.from("anios_lectivos").select("id, nombre").eq("institucion_id", inst.id).eq("activo", true).maybeSingle(),
     supabase.from("instituciones").select("peso_insumos, peso_proyecto, peso_examen").eq("id", inst.id).maybeSingle(),
   ]);
+  const { data: cfg } = await supabase.from("instituciones").select("num_insumos").eq("id", inst.id).maybeSingle();
   const { data: trims } = anio ? await supabase.from("trimestres").select("numero, cerrado, cerrado_en").eq("anio_lectivo_id", anio.id) : { data: [] };
   const estado = new Map(((trims ?? []) as { numero: number; cerrado: boolean; cerrado_en: string | null }[]).map((t) => [t.numero, t]));
 
@@ -60,6 +61,19 @@ export default async function GestionNotasPage({ searchParams }: { searchParams:
             </label>
           ))}
           <button className={`${botonPrincipal} justify-self-start`}>Guardar porcentajes</button>
+        </form>
+      </section>
+
+      <section className={tarjeta}>
+        <h2 className="font-semibold text-slate-900">Número de insumos por trimestre</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Es igual para todas las asignaturas. Los docentes no lo pueden cambiar; solo el administrador o el Vicerrectorado.
+        </p>
+        <form action={guardarNumInsumos} className="mt-4 flex flex-wrap items-end gap-3">
+          <label className="grid gap-1 text-xs text-slate-500">Insumos
+            <input name="num" type="number" min={1} max={15} defaultValue={Number(cfg?.num_insumos) || 3} className={`${entrada.replace("w-full ", "")} w-24`} />
+          </label>
+          <button className={botonPrincipal}>Guardar</button>
         </form>
       </section>
 

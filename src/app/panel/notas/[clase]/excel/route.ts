@@ -11,7 +11,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ clase: s
   const d = await cargarClase(claseId);
   if (!d || ![1, 2, 3].includes(t)) return new Response("No encontrado", { status: 404 });
   const { clase, estudiantes, porTrim, nombresInsumos, pesos } = d;
-  const cols = Math.max(d.numInsumos[t], 5);
+  const cols = d.numInsumos[t];
 
   const libro = new ExcelJS.Workbook();
   const hoja = libro.addWorksheet(`Trimestre ${t}`, { views: [{ state: "frozen", ySplit: 3, xSplit: 3 }] });
