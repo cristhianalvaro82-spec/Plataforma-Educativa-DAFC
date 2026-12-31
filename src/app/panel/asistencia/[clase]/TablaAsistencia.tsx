@@ -18,28 +18,24 @@ const ESTILO: Record<string, string> = {
 export default function TablaAsistencia({ dias, estudiantes, estados, justificados, horas }: {
   dias: Dia[]; estudiantes: Est[]; estados: Record<string, string>; justificados: string[]; horas: number[];
 }) {
-  const [hora, setHora] = useState<Record<string, string>>(Object.fromEntries(dias.map((d) => [d.fecha, d.hora ? String(d.hora) : ""])));
+  const [hora, setHora] = useState<Record<string, string>>(Object.fromEntries(dias.map((d) => [d.fecha, d.hora != null ? String(d.hora) : ""])));
   const just = new Set(justificados);
   const [marca, setMarca] = useState<Record<string, string>>(
     Object.fromEntries(Object.entries(estados).map(([k, v]) => [k, v === "A" && just.has(k) ? "J" : v])));
   const activos = estudiantes.filter((e) => !e.retirado);
   const cuenta = (fecha: string, v: string) => activos.filter((e) => (marca[`${e.id}|${fecha}`] ?? "").replace("J", "A") === v).length;
 
-  const [habitual, setHabitual] = useState("1");
   const pendientes = dias.filter((d) => !d.futuro && d.editable && !hora[d.fecha]);
   return (
     <>
     {pendientes.length > 0 && (
       <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg bg-marca-50 px-3 py-2 text-sm text-slate-700">
-        <span>Días sin registrar hasta hoy: <b>{pendientes.length}</b>. Ponerles la</span>
-        <select value={habitual} onChange={(e) => setHabitual(e.target.value)} className="rounded border border-marca-200 bg-white px-2 py-1 text-sm">
-          {horas.map((h) => <option key={h} value={h}>{h}.ª hora</option>)}
-        </select>
-        <button type="button" onClick={() => setHora({ ...hora, ...Object.fromEntries(pendientes.map((d) => [d.fecha, habitual])) })}
+        <span>Días sin registrar hasta hoy: <b>{pendientes.length}</b>.</span>
+        <button type="button" onClick={() => setHora({ ...hora, ...Object.fromEntries(pendientes.map((d) => [d.fecha, "0"])) })}
           className="rounded-lg border border-marca bg-white px-3 py-1 font-semibold text-marca hover:bg-marca hover:text-white">
           ✓ Llenar con visto
         </button>
-        <span className="text-xs text-slate-500">Luego quita el visto a quien faltó o llegó tarde. Deja “—” los días que no tuviste clase (feriados, suspensiones).</span>
+        <span className="text-xs text-slate-500">Luego cambia solo a quien faltó o llegó tarde. Para un día sin clase (feriado, suspensión), toca su número arriba y queda “—”.</span>
       </div>
     )}
     <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
@@ -54,14 +50,22 @@ export default function TablaAsistencia({ dias, estudiantes, estados, justificad
                 <span className="block text-[10px] font-normal uppercase">{d.inicial}</span>
                 <span className="block text-sm font-semibold">{Number(d.fecha.slice(8))}</span>
                 <input type="hidden" name={`antes|${d.fecha}`} value={d.registroId} />
+                {d.editable && !d.futuro && <input type="hidden" name={`hora|${d.fecha}`} value={hora[d.fecha]} />}
                 {d.futuro ? <span className="mt-1 block font-normal opacity-70">—</span> : (
-                  <select name={`hora|${d.fecha}`} value={hora[d.fecha]} disabled={!d.editable}
-                    onChange={(e) => setHora({ ...hora, [d.fecha]: e.target.value })}
-                    title="Hora de clase de ese día"
-                    className={`mt-1 w-full rounded border px-0 py-1 text-[11px] font-medium ${hora[d.fecha] ? "border-marca bg-white text-marca" : "border-dashed border-slate-300 bg-white text-slate-500"}`}>
-                    <option value="">—</option>
-                    {horas.map((h) => <option key={h} value={h}>{h}.ª</option>)}
-                  </select>
+                  <>
+                    <button type="button" disabled={!d.editable} title={hora[d.fecha] ? "Toca para dejar este día sin clase" : "Toca para registrar este día"}
+                      onClick={() => setHora({ ...hora, [d.fecha]: hora[d.fecha] ? "" : "0" })}
+                      className={`mt-1 w-full rounded border py-0.5 text-[11px] font-semibold ${hora[d.fecha] ? "border-green-600 bg-green-50 text-green-700" : "border-dashed border-slate-300 bg-white text-slate-400"} ${d.editable ? "cursor-pointer" : "cursor-not-allowed"}`}>
+                      {hora[d.fecha] ? "Clase" : "—"}
+                    </button>
+                    {!!hora[d.fecha] && (
+                      <select value={hora[d.fecha]} disabled={!d.editable} onChange={(e) => setHora({ ...hora, [d.fecha]: e.target.value })}
+                        title="Hora de clase (opcional)" className="mt-0.5 w-full rounded border border-slate-200 bg-white px-0 py-0.5 text-[10px] text-slate-500">
+                        <option value="0">hora</option>
+                        {horas.map((h) => <option key={h} value={h}>{h}.ª</option>)}
+                      </select>
+                    )}
+                  </>
                 )}
                 {d.tarde && <span className="mt-0.5 block text-[9px] font-normal opacity-80" title="Cargado otro día">tarde</span>}
               </th>

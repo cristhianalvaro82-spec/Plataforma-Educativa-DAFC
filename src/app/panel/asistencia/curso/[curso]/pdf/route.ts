@@ -17,7 +17,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ curso: s
     titulo: "REPORTE MENSUAL DE ASISTENCIA",
     subtitulo: `${nombreMes(mes).toLocaleUpperCase("es-EC")} · AÑO LECTIVO ${d.anio}`,
     datos: [["Curso:", `${c.grado} "${c.paralelo}"${c.especialidad ? ` · ${c.especialidad}` : ""}`], ["Jornada:", c.jornada], ["Tutor/a:", d.nombreTutor || "—"], ["Días de clase del mes:", `${d.diasConClase} registrados`]],
-    leyenda: "•  asistió   FI  falta injustificada   FJ  justificada   A  atraso (cuenta como asistido)   gris: sin registro   Asis. = días asistidos",
+    leyenda: "•  asistió   FI  falta injustificada   FJ  justificada   A  atraso (cuenta como asistido)   ?  por revisar   gris: sin registro   Asis. = días asistidos",
     dias: d.dias.map((x) => ({ inicial: inicialDia(x), numero: String(Number(x.slice(8))) })),
     totales: ["Asis.", "FI", "FJ", "A"],
     filas: d.estudiantes.filter((e) => !e.retirado).map((e) => {

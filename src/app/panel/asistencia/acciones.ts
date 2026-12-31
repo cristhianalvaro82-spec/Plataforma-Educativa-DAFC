@@ -28,9 +28,11 @@ export async function guardarAsistencia(f: FormData) {
   let guardados = 0, borrados = 0;
   for (const fecha of diasDelMes(mes!)) {
     if (fecha > hoy) continue;
-    const hora = Number(texto(f, `hora|${fecha}`)) || 0;
+    if (!f.has(`hora|${fecha}`)) continue; // día que no se puede editar
+    const valor = texto(f, `hora|${fecha}`);
+    const hora = Math.max(0, Math.min(12, Number(valor) || 0)); // 0 = clase sin hora indicada
     const antes = texto(f, `antes|${fecha}`);
-    if (!hora) {
+    if (valor === "") {
       if (antes) {
         const { error } = await supabase.from("asistencia_registros").delete().eq("id", antes);
         if (error) volver(ruta, "error", explicar(error.message));
@@ -41,14 +43,15 @@ export async function guardarAsistencia(f: FormData) {
     let id = antes;
     if (id) {
       const { error } = await supabase.from("asistencia_registros").update({ hora }).eq("id", id);
-      if (error) volver(ruta, "error", /unique|duplicate/i.test(error.message) ? `Ya hay otro registro a la ${hora}.ª hora del ${fecha}.` : explicar(error.message));
+      if (error) volver(ruta, "error", /unique|duplicate/i.test(error.message) ? `Ya hay otro registro ${hora ? `a la ${hora}.ª hora` : "sin hora"} del ${fecha}.` : explicar(error.message));
     } else {
       const { data, error } = await supabase.from("asistencia_registros")
         .upsert({ clase_id: clase, fecha, hora, institucion_id: "00000000-0000-0000-0000-000000000000", curso_id: "00000000-0000-0000-0000-000000000000" },
           { onConflict: "clase_id,fecha,hora" })
         .select("id").single();
       if (error || !data) {
-        volver(ruta, "error", faltaMigracion(error) ? MIGRACION
+        volver(ruta, "error", /hora_check/.test(error?.message ?? "") ? "Falta un paso en la base de datos para guardar días sin hora (archivo 0012_asistencia_hora_opcional.sql)."
+          : faltaMigracion(error) ? MIGRACION
           : /row-level|permission/i.test(error?.message ?? "") ? `No puedes registrar el ${fecha}: el docente puede registrar hasta 31 días atrás. Pide a Inspección que lo corrija.`
           : explicar(error?.message ?? "No se pudo guardar."));
       }
@@ -85,7 +88,7 @@ export async function guardarAsistencia(f: FormData) {
     guardados++;
   }
   revalidatePath("/panel/asistencia");
-  if (!guardados && !borrados) volver(ruta, "error", "No se guardó nada: elige la hora de clase en el día que quieres registrar.");
+  if (!guardados && !borrados) volver(ruta, "error", "No se guardó nada: toca el número del día (o “Llenar con visto”) para registrarlo.");
   if (noJustificadas.length)
     volver(ruta, "error", `Asistencia guardada, pero estas faltas quedaron como injustificadas porque el estudiante suma más de 2 días seguidos: ${noJustificadas.join(", ")}. Para justificarlas, habla con el Inspector General o la autoridad.`);
   volver(ruta, "ok", `Asistencia guardada (${guardados} ${guardados === 1 ? "día" : "días"}${borrados ? `; ${borrados} quitado${borrados === 1 ? "" : "s"}` : ""}).`);

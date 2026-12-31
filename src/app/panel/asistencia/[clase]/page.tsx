@@ -82,9 +82,9 @@ export default async function AsistenciaClasePage({ params, searchParams }: {
           </div>
         </div>
         <p className="mt-3 text-sm text-slate-600">
-          <b>Cómo se usa:</b> en cada día elige la <b>hora de clase</b> y todos quedan con visto (✓). Toca a un estudiante para cambiar:
+          <b>Cómo se usa:</b> toca <b>“Llenar con visto”</b> (o el número de un día) y todos quedan con ✓. Luego toca solo a quien corresponde:
           <b> ✓ asistió → <span className="text-rojo">FI</span> falta injustificada → <span className="text-marca">FJ</span> falta justificada → <span className="text-amber-700">A</span> atraso</b>.
-          Puedes hacerlo cada día al iniciar la clase o pasar el mes desde tu leccionario (hasta {DIAS_DOCENTE} días atrás). Los días quedan confirmados al presionar <b>Guardar</b>.
+          La hora de clase es opcional. Puedes hacerlo cada día o pasar el mes desde tu leccionario (hasta {DIAS_DOCENTE} días atrás); se confirma al presionar <b>Guardar</b>.
           Puedes justificar hasta 2 días seguidos de falta; si son más, la justificación la hace el Inspector General o la autoridad.
         </p>
         <form action={guardarAsistencia}>

@@ -75,6 +75,7 @@ export async function crearHojaMensual(inst: DatosInstitucion, h: HojaMensual): 
         if (v === "FI") return celda(x, wDia, y, alto, "FI", negrita, 5.5, true, ROJO, fondo);
         if (v === "FJ") return celda(x, wDia, y, alto, "FJ", negrita, 5.5, true, AZUL, fondo);
         if (v === "A") return celda(x, wDia, y, alto, "A", negrita, 7, true, AMBAR, fondo);
+        if (v === "?") return celda(x, wDia, y, alto, "?", negrita, 7, true, rgb(0.45, 0.2, 0.6), fondo);
         celda(x, wDia, y, alto, v === "" ? "•" : "", normal, 7, true, GRIS, fondo);
       });
       r.totales?.forEach((v, k) => celda(x0 + wN + wNom + h.dias.length * wDia + k * wTot, wTot, y, alto, String(v), negrita, 7, true, NEGRO, fondo));

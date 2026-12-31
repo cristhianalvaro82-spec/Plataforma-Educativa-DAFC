@@ -52,8 +52,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ clase: s
       ["Días de clase del mes:", llena ? `${horaDia.size} registrados` : "_____"]],
     leyenda: llena
       ? "•  asistió   FI  falta injustificada   FJ  falta justificada   A  atraso (cuenta como asistido)   gris: sin clase   Asis. = días asistidos"
-      : "Marque solo:  FI = falta injustificada   FJ = falta justificada   A = atraso.  En blanco = asistió. Anote la hora de cada día.",
-    dias: dias.map((d) => ({ inicial: inicialDia(d), numero: String(Number(d.slice(8))), hora: horaDia.get(d) ? `${horaDia.get(d)!.hora}.ª` : llena ? "" : "h:" })),
+      : "Marque solo:  FI = falta injustificada   FJ = falta justificada   A = atraso.  En blanco = asistió. Tache los días sin clase.",
+    dias: dias.map((d) => ({ inicial: inicialDia(d), numero: String(Number(d.slice(8))), hora: horaDia.get(d)?.hora ? `${horaDia.get(d)!.hora}.ª` : "" })),
     totales: llena ? ["Asis.", "FI", "FJ", "A"] : undefined,
     filas: estudiantes.map((e) => {
       let fi = 0, fj = 0, at = 0;

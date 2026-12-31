@@ -46,7 +46,7 @@ export const nombreMes = (mes: string) => mayus(aFecha(`${mes}-01`).toLocaleDate
 export type Registro = { id: string; clase_id: string; curso_id: string; fecha: string; hora: number; tomada_en: string; tomada_por: string | null };
 export type Novedad = { registro_id: string; estudiante_id: string; estado: "ausente" | "atraso"; observacion: string };
 export type Justificacion = { id: string; estudiante_id: string; desde: string; hasta: string; motivo: string; registrada_por: string | null; registrada_en: string };
-export type EstadoDia = "P" | "A" | "J" | "T" | null; // presente, ausente, justificado, atraso, sin registro
+export type EstadoDia = "P" | "A" | "J" | "T" | "R" | null; // presente, ausente, justificado, atraso, por revisar, sin registro
 
 /** ¿El registro se cargó otro día (por ejemplo, desde la hoja física)? */
 export const cargadoDespues = (r: Registro) =>
@@ -58,21 +58,28 @@ export function justificado(js: Justificacion[], estId: string, fecha: string) {
 
 /**
  * Resumen de un día para un estudiante, a partir de los registros de todas sus clases.
- * La asistencia del día es la de la PRIMERA hora registrada; si estuvo y luego falta, se marca alerta.
+ * Si todas las asignaturas coinciden, ese es el estado del día. Si no coinciden, se usa la PRIMERA hora
+ * registrada, pero solo si todas tienen la hora indicada; si falta alguna hora, el día queda "por revisar".
+ * Las alertas (estuvo y luego faltó) solo se calculan con los registros que tienen hora.
  */
 export function resumenDia(regsDelDia: Registro[], nov: Map<string, Novedad>, js: Justificacion[], estId: string, fecha: string) {
   if (!regsDelDia.length) return { estado: null as EstadoDia, alerta: false, horasAusente: [] as number[] };
-  const orden = [...regsDelDia].sort((a, b) => a.hora - b.hora);
   const est = (r: Registro) => nov.get(`${r.id}|${estId}`)?.estado ?? "presente";
-  const primera = est(orden[0]);
-  const horasAusente = orden.filter((r) => est(r) === "ausente").map((r) => r.hora);
+  const conHora = regsDelDia.filter((r) => r.hora > 0).sort((a, b) => a.hora - b.hora);
+  const estados = new Set(regsDelDia.map(est));
+  const horasAusente = conHora.filter((r) => est(r) === "ausente").map((r) => r.hora);
   let visto = false, alerta = false;
-  for (const r of orden) {
+  for (const r of conHora) {
     const e = est(r);
     if (e !== "ausente") visto = true;
     else if (visto) alerta = true;
   }
-  const estado: EstadoDia = primera === "ausente" ? (justificado(js, estId, fecha) ? "J" : "A") : primera === "atraso" ? "T" : "P";
+  let dia: string | null;
+  if (estados.size === 1) dia = [...estados][0];
+  else if (conHora.length === regsDelDia.length) dia = est(conHora[0]);
+  else dia = null;
+  const estado: EstadoDia = dia === null ? "R"
+    : dia === "ausente" ? (justificado(js, estId, fecha) ? "J" : "A") : dia === "atraso" ? "T" : "P";
   return { estado, alerta, horasAusente };
 }
 

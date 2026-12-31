@@ -118,7 +118,7 @@ export default async function PanelDiarioPage({ searchParams }: { searchParams: 
           <table className="w-full table-fixed text-left text-sm">
             <colgroup><col className="w-48" /><col /><col className="w-48" /><col className="w-14" /><col className="w-14" /><col className="w-14" /></colgroup>
             <thead className="bg-marca-50 text-xs text-slate-600">
-              <tr><th className="px-3 py-2">Curso</th><th className="px-3 py-2">Figura / jornada</th><th className="px-3 py-2">Horas registradas</th>
+              <tr><th className="px-3 py-2">Curso</th><th className="px-3 py-2">Figura / jornada</th><th className="px-3 py-2">Asistencia registrada</th>
                 <th className="px-1 py-2 text-center text-rojo">FI</th><th className="px-1 py-2 text-center text-marca">FJ</th><th className="px-1 py-2 text-center text-amber-700">A</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -128,7 +128,7 @@ export default async function PanelDiarioPage({ searchParams }: { searchParams: 
                   <tr key={c.id} className={pc.horas.length ? "" : "bg-red-50/60"}>
                     <td className="px-3 py-1.5"><Link href={`/panel/asistencia/curso/${c.id}?mes=${fecha.slice(0, 7)}`} className="font-medium text-marca hover:underline">{nombreCurso(c)}</Link></td>
                     <td className="truncate px-3 py-1.5 text-slate-600">{c.especialidad ? `${c.especialidad} · ` : ""}{c.jornada}</td>
-                    <td className="px-3 py-1.5">{pc.horas.length ? pc.horas.map((h) => `${h}.ª`).join(" · ") : <span className="font-semibold text-rojo">Sin registro</span>}</td>
+                    <td className="px-3 py-1.5">{pc.horas.length ? pc.horas.map((h) => (h ? `${h}.ª` : "sin hora")).join(" · ") : <span className="font-semibold text-rojo">Sin registro</span>}</td>
                     <td className="text-center font-semibold tabular-nums text-rojo">{pc.fi || ""}</td>
                     <td className="text-center font-semibold tabular-nums text-marca">{pc.fj || ""}</td>
                     <td className="text-center font-semibold tabular-nums text-amber-700">{pc.at || ""}</td>

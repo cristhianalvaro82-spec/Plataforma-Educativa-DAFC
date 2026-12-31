@@ -9,7 +9,7 @@ import { justificarFaltas, quitarJustificacion } from "../../acciones";
 
 export const dynamic = "force-dynamic";
 
-const ESTILO: Record<string, string> = { FI: "font-bold text-rojo", FJ: "font-bold text-marca", A: "font-bold text-amber-700" };
+const ESTILO: Record<string, string> = { FI: "font-bold text-rojo", FJ: "font-bold text-marca", A: "font-bold text-amber-700", "?": "font-bold text-purple-700" };
 
 export default async function AsistenciaCursoPage({ params, searchParams }: {
   params: Promise<{ curso: string }>; searchParams: Promise<{ mes?: string; ok?: string; error?: string }>;
@@ -45,8 +45,8 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
           </a>
         </div>
         <p className="mt-3 text-sm text-slate-600">
-          La asistencia del día es la de la <b>primera hora registrada</b> por cualquier docente. <b className="text-rojo">FI</b> falta injustificada ·
-          <b className="text-marca"> FJ</b> justificada · <b className="text-amber-700">A</b> atraso · ⚠ estuvo en una hora y faltó en otra posterior · gris: ningún docente registró. Asis. = días asistidos sobre días con clase (el atraso cuenta como asistido).
+          Si todas las asignaturas coinciden, ese es el estado del día; si no, vale la <b>primera hora</b> registrada. <b className="text-rojo">FI</b> falta injustificada ·
+          <b className="text-marca"> FJ</b> justificada · <b className="text-amber-700">A</b> atraso · ⚠ estuvo en una hora y faltó en otra posterior · <b className="text-purple-700">?</b> por revisar (las asignaturas no coinciden y falta la hora) · gris: ningún docente registró. Asis. = días asistidos sobre días con clase (el atraso cuenta como asistido).
         </p>
         <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-max min-w-full table-fixed border-collapse text-left text-sm">
