@@ -1,3 +1,4 @@
+import Etiqueta from "@/components/Etiqueta";
 import Link from "next/link";
 import Descargar from "@/components/Descargar";
 import { contextoGestion } from "@/lib/datos/gestion";
@@ -254,10 +255,10 @@ export default async function EstudiantesPage({ searchParams }: { searchParams: 
                   <summary className="cursor-pointer text-sm text-marca">Agregar un estudiante a mano</summary>
                   <form action={agregarEstudiante} className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_160px_auto]">
                     <input type="hidden" name="curso" value={actual.id} />
-                    <input name="apellidos" required placeholder="Apellidos" className={entrada} />
-                    <input name="nombres" required placeholder="Nombres" className={entrada} />
-                    <input name="cedula" placeholder="Cédula" className={entrada} />
-                    <button className={botonPrincipal}>Agregar</button>
+                    <Etiqueta texto="Apellidos"><input name="apellidos" required className={entrada} /></Etiqueta>
+                    <Etiqueta texto="Nombres"><input name="nombres" required className={entrada} /></Etiqueta>
+                    <Etiqueta texto="Cédula"><input name="cedula" className={entrada} /></Etiqueta>
+                    <button className={`${botonPrincipal} self-end`}>Agregar</button>
                   </form>
                 </details>
               </section>

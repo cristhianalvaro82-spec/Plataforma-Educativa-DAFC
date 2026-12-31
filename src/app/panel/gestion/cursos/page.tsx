@@ -1,3 +1,4 @@
+import Etiqueta from "@/components/Etiqueta";
 import { contextoGestion } from "@/lib/datos/gestion";
 import { FIGURAS, GRADOS, JORNADAS, NOMBRE_SUBNIVEL } from "@/lib/datos/catalogos";
 import Mensajes, { Cabecera, archivo, entrada, botonPrincipal, botonSecundario, tarjeta } from "../Mensajes";
@@ -48,8 +49,8 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
             <p className="mt-1 text-sm text-slate-600">Trabajando en el año lectivo <b className="text-marca">{anio.nombre}</b>.</p>
             <form action={guardarFechasAnio} className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
               <input type="hidden" name="id" value={anio.id} />
-              <label className="grid text-xs text-slate-500">Inicio (opcional)<input name="inicio" type="date" defaultValue={anio.fecha_inicio ?? ""} className={entrada} /></label>
-              <label className="grid text-xs text-slate-500">Fin (opcional, complétalo cuando se conozca)<input name="fin" type="date" defaultValue={anio.fecha_fin ?? ""} className={entrada} /></label>
+              <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Inicio (opcional)<input name="inicio" type="date" defaultValue={anio.fecha_inicio ?? ""} className={entrada} /></label>
+              <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Fin (opcional, complétalo cuando se conozca)<input name="fin" type="date" defaultValue={anio.fecha_fin ?? ""} className={entrada} /></label>
               <button className={`${botonSecundario} self-end py-2`}>Guardar fechas</button>
             </form>
           </>
@@ -59,9 +60,9 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
         <details className="mt-3" open={!anio}>
           <summary className="cursor-pointer text-sm text-marca">{anio ? "Crear un nuevo año lectivo" : "Crear año lectivo"}</summary>
           <form action={crearAnio} className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto]">
-            <input name="nombre" required defaultValue={anio ? "" : "2026-2027"} placeholder="2026-2027" className={entrada} />
-            <label className="grid text-xs text-slate-500">Inicio (opcional)<input name="inicio" type="date" className={entrada} /></label>
-            <label className="grid text-xs text-slate-500">Fin (opcional)<input name="fin" type="date" className={entrada} /></label>
+            <Etiqueta texto="Año lectivo"><input name="nombre" required defaultValue={anio ? "" : "2026-2027"} placeholder="2026-2027" className={entrada} /></Etiqueta>
+            <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Inicio (opcional)<input name="inicio" type="date" className={entrada} /></label>
+            <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Fin (opcional)<input name="fin" type="date" className={entrada} /></label>
             <button className={`${botonPrincipal} self-end`}>Crear</button>
           </form>
         </details>
@@ -89,19 +90,19 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
           <h2 className="font-semibold text-marca">Cursos ({listaCursos.length})</h2>
           <form action={crearCursos} className="mt-3 grid gap-3 sm:grid-cols-[1.2fr_1fr_1fr_1.2fr_auto]">
             <input type="hidden" name="anio" value={anio.id} />
-            <select name="grado" required className={entrada} defaultValue="">
-              <option value="" disabled>Grado o curso</option>
+            <Etiqueta texto="Grado o curso"><select name="grado" required className={entrada} defaultValue="">
+              <option value="" disabled>Elegir</option>
               {GRADOS.map((g) => <option key={g.grado} value={g.grado}>{g.grado}</option>)}
-            </select>
-            <input name="paralelos" required placeholder="Paralelos: A, B, C" className={entrada} />
-            <select name="jornada" className={entrada} defaultValue="matutina">
-              {JORNADAS.map((j) => <option key={j} value={j}>Jornada {j}</option>)}
-            </select>
-            <select name="especialidad" defaultValue="" className={entrada}>
-              <option value="">Figura profesional (ninguna)</option>
+            </select></Etiqueta>
+            <Etiqueta texto="Paralelos"><input name="paralelos" required placeholder="A, B, C" className={entrada} /></Etiqueta>
+            <Etiqueta texto="Jornada"><select name="jornada" className={entrada} defaultValue="matutina">
+              {JORNADAS.map((j) => <option key={j} value={j}>{j[0].toUpperCase() + j.slice(1)}</option>)}
+            </select></Etiqueta>
+            <Etiqueta texto="Figura profesional"><select name="especialidad" defaultValue="" className={entrada}>
+              <option value="">Ninguna</option>
               {FIGURAS.map((x) => <option key={x} value={x}>{x}</option>)}
-            </select>
-            <button className={botonPrincipal}>Agregar</button>
+            </select></Etiqueta>
+            <button className={`${botonPrincipal} self-end`}>Agregar</button>
           </form>
 
           <ul className="mt-4 grid gap-2">
@@ -123,26 +124,26 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
                   <div className="border-t border-slate-100 px-4 py-4">
                     <form action={guardarCurso} className="grid gap-3 sm:grid-cols-[1.2fr_100px_1fr]">
                       <input type="hidden" name="id" value={c.id} />
-                      <label className="grid text-xs text-slate-500">Grado o curso
+                      <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Grado o curso
                         <select name="grado" defaultValue={c.grado} className={entrada}>
                           {GRADOS.map((g) => <option key={g.grado} value={g.grado}>{g.grado}</option>)}
                           {!GRADOS.some((g) => g.grado === c.grado) && <option value={c.grado}>{c.grado}</option>}
                         </select>
                       </label>
-                      <label className="grid text-xs text-slate-500">Paralelo<input name="paralelo" defaultValue={c.paralelo} className={entrada} /></label>
-                      <label className="grid text-xs text-slate-500">Jornada
+                      <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Paralelo<input name="paralelo" defaultValue={c.paralelo} className={entrada} /></label>
+                      <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Jornada
                         <select name="jornada" defaultValue={c.jornada} className={entrada}>
                           {JORNADAS.map((j) => <option key={j} value={j}>{j[0].toUpperCase() + j.slice(1)}</option>)}
                         </select>
                       </label>
-                      <label className="grid text-xs text-slate-500 sm:col-span-2">Figura profesional
+                      <label className="grid content-start gap-1 text-sm font-semibold text-slate-700 sm:col-span-2">Figura profesional
                         <select name="especialidad" defaultValue={c.especialidad ?? ""} className={entrada}>
                           <option value="">Ninguna</option>
                           {FIGURAS.map((x) => <option key={x} value={x}>{x}</option>)}
                           {c.especialidad && !FIGURAS.includes(c.especialidad) && <option value={c.especialidad}>{c.especialidad}</option>}
                         </select>
                       </label>
-                      <label className="grid text-xs text-slate-500">Tutor
+                      <label className="grid content-start gap-1 text-sm font-semibold text-slate-700">Tutor
                         <select name="tutor" defaultValue={c.tutor_id ?? ""} className={entrada}>
                           <option value="">Sin tutor</option>
                           {activos.map((d) => <option key={d.usuario_id} value={d.usuario_id}>{d.apellidos} {d.nombres}</option>)}
@@ -173,9 +174,9 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
           </form>
         </div>
         <form action={crearAsignatura} className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-          <input name="nombre" required placeholder="Nombre, por ejemplo Matemática" className={entrada} />
-          <input name="area" placeholder="Área (opcional)" className={entrada} />
-          <button className={botonPrincipal}>Agregar</button>
+          <Etiqueta texto="Nombre de la asignatura"><input name="nombre" required placeholder="Por ejemplo, Matemática" className={entrada} /></Etiqueta>
+          <Etiqueta texto="Área (opcional)"><input name="area" className={entrada} /></Etiqueta>
+          <button className={`${botonPrincipal} self-end`}>Agregar</button>
         </form>
         <details className="mt-4 rounded-lg border border-dashed border-marca-200 bg-marca-50/40 px-4 py-3">
           <summary className="cursor-pointer text-sm font-medium text-marca">Importar muchas asignaturas desde Excel</summary>

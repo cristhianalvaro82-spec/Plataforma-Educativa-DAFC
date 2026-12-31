@@ -1,5 +1,6 @@
 "use client";
 
+import Etiqueta from "@/components/Etiqueta";
 import { useEffect, useState } from "react";
 import { clienteNavegador } from "@/lib/supabase/client";
 import { NOMBRE_SITIO, SUBTITULO_SITIO } from "@/lib/sitio";
@@ -101,12 +102,12 @@ export default function FormularioIngreso({ url, clave }: { url: string; clave: 
       <form onSubmit={enviar} autoComplete="on" className="mt-6 grid gap-3 rounded-2xl border-2 border-marca-100 bg-white p-5">
         {modo === "registro" && (
           <div className="grid grid-cols-2 gap-3">
-            <input required autoComplete="given-name" className={campo} placeholder="Nombres" value={f.nombres} onChange={set("nombres")} />
-            <input required autoComplete="family-name" className={campo} placeholder="Apellidos" value={f.apellidos} onChange={set("apellidos")} />
+            <Etiqueta texto="Nombres"><input required autoComplete="given-name" className={campo} value={f.nombres} onChange={set("nombres")} /></Etiqueta>
+            <Etiqueta texto="Apellidos"><input required autoComplete="family-name" className={campo} value={f.apellidos} onChange={set("apellidos")} /></Etiqueta>
           </div>
         )}
-        <input required type="email" name="email" autoComplete="username" className={campo} placeholder="Correo" value={f.correo} onChange={set("correo")} />
-        {modo !== "recuperar" && <CampoClave required name="password" autoComplete={modo === "ingresar" ? "current-password" : "new-password"} className={campo} placeholder="Contraseña" value={f.clave} onChange={set("clave")} />}
+        <Etiqueta texto="Correo"><input required type="email" name="email" autoComplete="username" className={campo} value={f.correo} onChange={set("correo")} /></Etiqueta>
+        {modo !== "recuperar" && <Etiqueta texto="Contraseña"><CampoClave required name="password" autoComplete={modo === "ingresar" ? "current-password" : "new-password"} className={campo} value={f.clave} onChange={set("clave")} /></Etiqueta>}
         {modo === "ingresar" && (
           <label className="flex items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" checked={recordar} onChange={(e) => setRecordar(e.target.checked)} className="h-4 w-4" />

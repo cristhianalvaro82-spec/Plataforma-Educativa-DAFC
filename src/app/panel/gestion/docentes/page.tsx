@@ -1,3 +1,4 @@
+import Etiqueta from "@/components/Etiqueta";
 import { contextoGestion, NOMBRE_ROL, ROLES } from "@/lib/datos/gestion";
 import Mensajes, { Cabecera, entrada, botonPrincipal, botonSecundario, tarjeta } from "../Mensajes";
 import BotonConfirmar from "../BotonConfirmar";
@@ -46,9 +47,9 @@ export default async function DocentesPage({ searchParams }: { searchParams: Pro
         </p>
         <form action={invitarDocente} className="mt-4 grid gap-3">
           <div className="grid gap-3 sm:grid-cols-3">
-            <input name="nombres" placeholder="Nombres" className={entrada} />
-            <input name="apellidos" placeholder="Apellidos" className={entrada} />
-            <input name="correo" type="email" required placeholder="correo@docentes.educacion.edu.ec" className={entrada} />
+            <Etiqueta texto="Nombres"><input name="nombres" className={entrada} /></Etiqueta>
+            <Etiqueta texto="Apellidos"><input name="apellidos" className={entrada} /></Etiqueta>
+            <Etiqueta texto="Correo institucional"><input name="correo" type="email" required placeholder="correo@docentes.educacion.edu.ec" className={entrada} /></Etiqueta>
           </div>
           <CasillasRoles marcados={["docente"]} />
           <div><button className={botonPrincipal}>Invitar</button></div>
@@ -106,8 +107,8 @@ export default async function DocentesPage({ searchParams }: { searchParams: Pro
                   <form action={guardarDocente} className="grid gap-3">
                     <input type="hidden" name="usuario" value={d.usuario_id} />
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <input name="nombres" defaultValue={d.nombres} required placeholder="Nombres" className={entrada} />
-                      <input name="apellidos" defaultValue={d.apellidos} required placeholder="Apellidos" className={entrada} />
+                      <Etiqueta texto="Nombres"><input name="nombres" defaultValue={d.nombres} required className={entrada} /></Etiqueta>
+                      <Etiqueta texto="Apellidos"><input name="apellidos" defaultValue={d.apellidos} required className={entrada} /></Etiqueta>
                     </div>
                     <CasillasRoles marcados={d.roles} />
                     <label className="flex items-center gap-2 text-sm text-slate-700">

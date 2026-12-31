@@ -1,5 +1,6 @@
 "use client";
 
+import Etiqueta from "@/components/Etiqueta";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { clienteNavegador } from "@/lib/supabase/client";
@@ -60,8 +61,8 @@ export default function FormularioNuevaClave({ url, clave }: { url: string; clav
       )}
       {listo === "ok" && (
         <form onSubmit={guardar} className="mt-6 grid gap-3 rounded-2xl border-2 border-marca-100 bg-white p-5">
-          <CampoClave required autoComplete="new-password" className={campo} placeholder="Nueva contraseña (mínimo 8 caracteres)" value={c1} onChange={(e) => setC1(e.target.value)} />
-          <CampoClave required autoComplete="new-password" className={campo} placeholder="Repite la nueva contraseña" value={c2} onChange={(e) => setC2(e.target.value)} />
+          <Etiqueta texto="Nueva contraseña"><CampoClave required autoComplete="new-password" className={campo} placeholder="Mínimo 8 caracteres" value={c1} onChange={(e) => setC1(e.target.value)} /></Etiqueta>
+          <Etiqueta texto="Repite la nueva contraseña"><CampoClave required autoComplete="new-password" className={campo} value={c2} onChange={(e) => setC2(e.target.value)} /></Etiqueta>
           {mensaje && (
             <p className={`rounded-lg px-3 py-2 text-sm ${mensaje.tipo === "error" ? "bg-red-50 text-red-700" : "bg-green-50 text-green-800"}`}>{mensaje.texto}</p>
           )}

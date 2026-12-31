@@ -1,5 +1,6 @@
 "use client";
 
+import Etiqueta from "@/components/Etiqueta";
 import { avisar } from "@/components/Aviso";
 import { useEffect, useState } from "react";
 import { Packer } from "docx";
@@ -15,7 +16,7 @@ async function proporcionDe(datos: ArrayBuffer): Promise<number> {
   }
 }
 
-const campo = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-marca";
+const campo = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-marca";
 
 export type Inicial = { inst?: Partial<DatosInstitucion>; logoUrl?: string | null; firmante?: { nombre: string; titulo: string; cargo: string } };
 
@@ -120,21 +121,21 @@ export default function FormularioMembrete({ inicial }: { inicial?: Inicial }) {
         <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
           <h2 className="mb-3 font-semibold text-marca">1. Datos de la institución</h2>
           <div className="grid gap-3">
-            <input className={campo} placeholder="Nombre de la unidad educativa" value={inst.nombre} onChange={set("nombre")} />
+            <Etiqueta texto="Nombre de la unidad educativa"><input className={campo} value={inst.nombre} onChange={set("nombre")} /></Etiqueta>
             <div className="grid grid-cols-2 gap-3">
-              <input className={campo} placeholder="Código AMIE" value={inst.codigoAmie} onChange={set("codigoAmie")} />
-              <input className={campo} placeholder="Año lectivo" value={inst.anioLectivo} onChange={set("anioLectivo")} />
-              <input className={campo} placeholder="Zona" value={inst.zona} onChange={set("zona")} />
-              <input className={campo} placeholder="Distrito" value={inst.distrito} onChange={set("distrito")} />
-              <input className={campo} placeholder="Provincia" value={inst.provincia} onChange={set("provincia")} />
-              <input className={campo} placeholder="Cantón" value={inst.canton} onChange={set("canton")} />
+              <Etiqueta texto="Código AMIE"><input className={campo} value={inst.codigoAmie} onChange={set("codigoAmie")} /></Etiqueta>
+              <Etiqueta texto="Año lectivo"><input className={campo} value={inst.anioLectivo} onChange={set("anioLectivo")} /></Etiqueta>
+              <Etiqueta texto="Zona"><input className={campo} value={inst.zona} onChange={set("zona")} /></Etiqueta>
+              <Etiqueta texto="Distrito"><input className={campo} value={inst.distrito} onChange={set("distrito")} /></Etiqueta>
+              <Etiqueta texto="Provincia"><input className={campo} value={inst.provincia} onChange={set("provincia")} /></Etiqueta>
+              <Etiqueta texto="Cantón"><input className={campo} value={inst.canton} onChange={set("canton")} /></Etiqueta>
             </div>
-            <input className={campo} placeholder="Dirección" value={inst.direccion} onChange={set("direccion")} />
+            <Etiqueta texto="Dirección"><input className={campo} value={inst.direccion} onChange={set("direccion")} /></Etiqueta>
             <div className="grid grid-cols-2 gap-3">
-              <input className={campo} placeholder="Teléfono (opcional)" value={inst.telefono} onChange={set("telefono")} />
-              <input className={campo} placeholder="Correo institucional" value={inst.correo} onChange={set("correo")} />
+              <Etiqueta texto="Teléfono (opcional)"><input className={campo} value={inst.telefono} onChange={set("telefono")} /></Etiqueta>
+              <Etiqueta texto="Correo institucional"><input className={campo} value={inst.correo} onChange={set("correo")} /></Etiqueta>
             </div>
-            <input className={campo} placeholder="Lema (opcional)" value={inst.lema} onChange={set("lema")} />
+            <Etiqueta texto="Lema (opcional)"><input className={campo} value={inst.lema} onChange={set("lema")} /></Etiqueta>
             <label className="flex items-center gap-3 text-sm text-slate-700">
               Color del membrete
               <input type="color" value={inst.colorPrimario} onChange={set("colorPrimario")} />
@@ -150,18 +151,18 @@ export default function FormularioMembrete({ inicial }: { inicial?: Inicial }) {
           <h2 className="mb-3 font-semibold text-marca">2. Oficio de prueba</h2>
           <div className="grid gap-3">
             <div className="grid grid-cols-2 gap-3">
-              <input className={campo} placeholder="Número" value={oficio.numero} onChange={setO("numero")} />
-              <input className={campo} placeholder="Ciudad" value={oficio.ciudad} onChange={setO("ciudad")} />
+              <Etiqueta texto="Número"><input className={campo} value={oficio.numero} onChange={setO("numero")} /></Etiqueta>
+              <Etiqueta texto="Ciudad"><input className={campo} value={oficio.ciudad} onChange={setO("ciudad")} /></Etiqueta>
             </div>
-            <input className={campo} placeholder="Destinatario" value={oficio.destinatario} onChange={setO("destinatario")} />
-            <input className={campo} placeholder="Cargo del destinatario" value={oficio.cargoDest} onChange={setO("cargoDest")} />
-            <input className={campo} placeholder="Asunto" value={oficio.asunto} onChange={setO("asunto")} />
-            <textarea className={campo} rows={5} value={oficio.cuerpo} onChange={setO("cuerpo")} />
+            <Etiqueta texto="Destinatario"><input className={campo} value={oficio.destinatario} onChange={setO("destinatario")} /></Etiqueta>
+            <Etiqueta texto="Cargo del destinatario"><input className={campo} value={oficio.cargoDest} onChange={setO("cargoDest")} /></Etiqueta>
+            <Etiqueta texto="Asunto"><input className={campo} value={oficio.asunto} onChange={setO("asunto")} /></Etiqueta>
+            <Etiqueta texto="Texto del oficio"><textarea className={campo} rows={5} value={oficio.cuerpo} onChange={setO("cuerpo")} /></Etiqueta>
             <div className="grid grid-cols-3 gap-3">
-              <input className={campo} placeholder="Título" value={oficio.tituloFirm} onChange={setO("tituloFirm")} />
-              <input className={`${campo} col-span-2`} placeholder="Firmante" value={oficio.firmante} onChange={setO("firmante")} />
+              <Etiqueta texto="Título"><input className={campo} value={oficio.tituloFirm} onChange={setO("tituloFirm")} /></Etiqueta>
+              <Etiqueta texto="Firmante" className="col-span-2"><input className={campo} value={oficio.firmante} onChange={setO("firmante")} /></Etiqueta>
             </div>
-            <input className={campo} placeholder="Cargo del firmante" value={oficio.cargoFirm} onChange={setO("cargoFirm")} />
+            <Etiqueta texto="Cargo del firmante"><input className={campo} value={oficio.cargoFirm} onChange={setO("cargoFirm")} /></Etiqueta>
             <button
               onClick={descargar}
               disabled={generando}
