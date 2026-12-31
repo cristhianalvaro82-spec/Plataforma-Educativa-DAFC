@@ -35,14 +35,25 @@ export function promedioInsumos(insumos: (number | null)[]): number | null {
   return v.length ? truncar(v.reduce((a, b) => a + b, 0) / v.length) : null;
 }
 
-/** Nota del trimestre; null si falta algún componente con peso. */
+/**
+ * Nota del trimestre, igual que el aplicativo del Ministerio (Instructivo de
+ * Evaluación Estudiantil 2025, tablas 9 y 10):
+ *   formativa = promedio de insumos (truncado) × 70 % → truncado
+ *   sumativa  = promedio de proyecto y examen (truncado) × 30 % → truncado
+ *   nota      = formativa + sumativa
+ * Con pesos 15/15 el promedio de proyecto y examen es simple, como en el instructivo.
+ * Devuelve null si falta algún componente con peso.
+ */
 export function notaTrimestre(n: NotasTrimestre, p: Pesos = PESOS_POR_DEFECTO): number | null {
   const ins = promedioInsumos(n.insumos);
-  const partes: [number | null, number][] = [[ins, p.insumos], [n.proyecto, p.proyecto], [n.examen, p.examen]];
-  if (partes.some(([v, peso]) => peso > 0 && v == null)) return null;
-  const total = partes.reduce((s, [v, peso]) => s + (v ?? 0) * peso, 0);
-  const suma = p.insumos + p.proyecto + p.examen;
-  return suma > 0 ? truncar(total / suma) : null;
+  const pesoSum = p.proyecto + p.examen;
+  if ((p.insumos > 0 && ins == null) || (p.proyecto > 0 && n.proyecto == null) || (p.examen > 0 && n.examen == null)) return null;
+  const total = p.insumos + pesoSum;
+  if (total <= 0) return null;
+  const formativa = truncar(((ins ?? 0) * p.insumos) / total);
+  const promSum = pesoSum > 0 ? truncar(((n.proyecto ?? 0) * p.proyecto + (n.examen ?? 0) * p.examen) / pesoSum) : 0;
+  const sumativa = truncar((promSum * pesoSum) / total);
+  return truncar(formativa + sumativa);
 }
 
 /** Promedio anual: promedio de los tres trimestres; null si falta alguno. */
