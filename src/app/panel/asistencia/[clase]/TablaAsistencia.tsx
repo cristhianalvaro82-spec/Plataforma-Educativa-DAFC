@@ -18,11 +18,16 @@ const ESTILO: Record<string, string> = {
 export default function TablaAsistencia({ dias, estudiantes, estados, justificados, horas }: {
   dias: Dia[]; estudiantes: Est[]; estados: Record<string, string>; justificados: string[]; horas: number[];
 }) {
-  const [hora, setHora] = useState<Record<string, string>>(Object.fromEntries(dias.map((d) => [d.fecha, d.hora != null ? String(d.hora) : ""])));
+  const horaInicial: Record<string, string> = Object.fromEntries(dias.map((d) => [d.fecha, d.hora != null ? String(d.hora) : ""]));
+  const [hora, setHora] = useState<Record<string, string>>(horaInicial);
   const just = new Set(justificados);
   const [marca, setMarca] = useState<Record<string, string>>(
     Object.fromEntries(Object.entries(estados).map(([k, v]) => [k, v === "A" && just.has(k) ? "J" : v])));
   const activos = estudiantes.filter((e) => !e.retirado);
+  const marcaInicial = Object.fromEntries(Object.entries(estados).map(([k, v]) => [k, v === "A" && just.has(k) ? "J" : v]));
+  // Un día cambió si cambió su clase/hora o la marca de algún estudiante: solo esos se envían a guardar.
+  const cambio = (fecha: string) => hora[fecha] !== horaInicial[fecha]
+    || estudiantes.some((e) => (marca[`${e.id}|${fecha}`] ?? "") !== (marcaInicial[`${e.id}|${fecha}`] ?? ""));
   const cuenta = (fecha: string, v: string) => activos.filter((e) => (marca[`${e.id}|${fecha}`] ?? "").replace("J", "A") === v).length;
 
   const pendientes = dias.filter((d) => !d.futuro && d.editable && !hora[d.fecha]);
@@ -51,6 +56,8 @@ export default function TablaAsistencia({ dias, estudiantes, estados, justificad
                 <span className="block text-sm font-semibold">{Number(d.fecha.slice(8))}</span>
                 <input type="hidden" name={`antes|${d.fecha}`} value={d.registroId} />
                 {d.editable && !d.futuro && <input type="hidden" name={`hora|${d.fecha}`} value={hora[d.fecha]} />}
+                {d.editable && !d.futuro && <input type="hidden" name={`horaAntes|${d.fecha}`} value={horaInicial[d.fecha]} />}
+                {d.editable && !d.futuro && cambio(d.fecha) && <input type="hidden" name={`cambio|${d.fecha}`} value="1" />}
                 {d.futuro ? <span className="mt-1 block font-normal opacity-70">—</span> : (
                   <>
                     <button type="button" disabled={!d.editable} title={hora[d.fecha] ? "Toca para dejar este día sin clase" : "Toca para registrar este día"}

@@ -9,6 +9,7 @@ import {
 } from "@/lib/asistencia/datos";
 import { guardarAsistencia } from "../acciones";
 import TablaAsistencia, { type Dia } from "./TablaAsistencia";
+import BotonGuardar from "@/components/BotonGuardar";
 
 export const dynamic = "force-dynamic";
 
@@ -93,7 +94,13 @@ export default async function AsistenciaClasePage({ params, searchParams }: {
           <input type="hidden" name="mes" value={mes} />
           <TablaAsistencia dias={filaDias} horas={HORAS} estados={estados} justificados={justificados}
             estudiantes={estudiantes.map((e) => ({ id: e.id, numero: e.numero, nombre: `${e.apellidos} ${e.nombres}`, retirado: e.retirado }))} />
-          {puede && <div className="mt-4"><button className={botonPrincipal}>💾 Guardar asistencia</button></div>}
+          {puede && (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <BotonGuardar className={botonPrincipal}>💾 Guardar asistencia</BotonGuardar>
+              {sp.ok && <span className="rounded-lg bg-green-50 px-3 py-2 text-sm font-medium text-green-800">✔ {sp.ok}</span>}
+              {sp.error && <span className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">⚠ {sp.error}</span>}
+            </div>
+          )}
         </form>
       </section>
     </main>

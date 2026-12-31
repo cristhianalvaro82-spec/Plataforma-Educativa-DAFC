@@ -36,7 +36,7 @@ export default function Aviso({ inicial, escuchar = true }: { inicial?: { texto:
   }, [clave, escuchar]);
   useEffect(() => {
     if (!aviso) return;
-    const t = setTimeout(() => setAviso(null), aviso.tipo === "ok" ? 5000 : 9000);
+    const t = setTimeout(() => setAviso(null), aviso.tipo === "ok" ? 8000 : 12000);
     return () => clearTimeout(t);
   }, [aviso]);
   if (!aviso) return null;

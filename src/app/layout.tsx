@@ -34,6 +34,7 @@ export default function RootLayout({
         <Encabezado />
         {children}
         <Suspense fallback={null}><Aviso /></Suspense>
+        <p className="py-4 text-center text-[10px] text-slate-300">versión {(process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 7)}</p>
       </body>
     </html>
   );
