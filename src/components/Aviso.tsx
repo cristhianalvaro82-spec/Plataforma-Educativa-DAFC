@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 type Tipo = "ok" | "error";
 const EVENTO = "aviso-plataforma";
@@ -19,6 +20,20 @@ export default function Aviso({ inicial, escuchar = true }: { inicial?: { texto:
     window.addEventListener(EVENTO, oir);
     return () => window.removeEventListener(EVENTO, oir);
   }, [escuchar]);
+  // Mensajes que llegan en la dirección (?ok=… o ?error=…) después de guardar.
+  const sp = useSearchParams();
+  const clave = escuchar ? sp.toString() : "";
+  useEffect(() => {
+    if (!escuchar) return;
+    const params = new URLSearchParams(clave);
+    const ok = params.get("ok"), error = params.get("error");
+    if (!ok && !error) return;
+    setAviso({ texto: (ok ?? error)!, tipo: ok ? "ok" : "error" });
+    // Se quita de la dirección para que no vuelva a salir al refrescar.
+    const url = new URL(window.location.href);
+    ["ok", "error", "_"].forEach((k) => url.searchParams.delete(k));
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }, [clave, escuchar]);
   useEffect(() => {
     if (!aviso) return;
     const t = setTimeout(() => setAviso(null), aviso.tipo === "ok" ? 5000 : 9000);

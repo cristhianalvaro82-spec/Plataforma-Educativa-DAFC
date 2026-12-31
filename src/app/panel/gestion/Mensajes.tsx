@@ -1,12 +1,10 @@
 import NavGestion from "./NavGestion";
-import Aviso from "@/components/Aviso";
 
 export default function Mensajes({ ok, error }: { ok?: string; error?: string }) {
   return (
     <>
       {error && <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {ok && <p className="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">{ok}</p>}
-      {(ok || error) && <Aviso key={`${ok ?? error}-${Date.now()}`} escuchar={false} inicial={{ texto: (ok ?? error)!, tipo: ok ? "ok" : "error" }} />}
     </>
   );
 }

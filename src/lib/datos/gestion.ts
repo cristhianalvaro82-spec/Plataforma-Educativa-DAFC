@@ -32,7 +32,7 @@ export async function contextoGestion(rolesPermitidos: string[] = ["administrado
 
 /** Redirige con un mensaje verde o rojo arriba de la página. */
 export function volver(ruta: string, tipo: "ok" | "error", texto: string): never {
-  redirect(`${ruta}${ruta.includes("?") ? "&" : "?"}${tipo}=${encodeURIComponent(texto)}`);
+  redirect(`${ruta}${ruta.includes("?") ? "&" : "?"}${tipo}=${encodeURIComponent(texto)}&_=${Date.now()}`);
 }
 
 /** Traduce los errores más comunes de la base a lenguaje sencillo. */

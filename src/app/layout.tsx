@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Aviso from "@/components/Aviso";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -32,7 +33,7 @@ export default function RootLayout({
       >
         <Encabezado />
         {children}
-        <Aviso />
+        <Suspense fallback={null}><Aviso /></Suspense>
       </body>
     </html>
   );
