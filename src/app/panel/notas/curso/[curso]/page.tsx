@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Titulo from "@/components/Titulo";
 import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { tarjeta } from "@/app/panel/gestion/Mensajes";
@@ -26,7 +27,7 @@ export default async function CursoNotasPage({ params, searchParams }: {
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
       <Link href="/panel/notas" className="text-sm text-marca hover:underline">← Notas</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">Notas del curso {curso.grado} &ldquo;{curso.paralelo}&rdquo;</h1>
+      <Titulo icono="notas">Notas del curso {curso.grado} &ldquo;{curso.paralelo}&rdquo;</Titulo>
       <p className="text-sm text-slate-600">
         {curso.especialidad ? `${curso.especialidad} · ` : ""}Jornada {curso.jornada} · Año lectivo {d.anio}
         {d.nombreTutor ? ` · Tutor: ${d.nombreTutor}` : " · Sin tutor asignado"}
@@ -45,7 +46,7 @@ export default async function CursoNotasPage({ params, searchParams }: {
       <section className={tarjeta}>
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
           <div>
-            <h2 className="font-semibold text-slate-900">Certificación del tutor · {NOMBRE_PERIODO[periodo]}</h2>
+            <h2 className="font-semibold text-marca">Certificación del tutor · {NOMBRE_PERIODO[periodo]}</h2>
             {cert ? (
               <p className="mt-1 text-sm text-green-800">
                 ✔ Certificado el {new Date(cert.certificado_en).toLocaleString("es-EC", { timeZone: "America/Guayaquil", dateStyle: "long", timeStyle: "short" })}.
@@ -60,14 +61,14 @@ export default async function CursoNotasPage({ params, searchParams }: {
               <form action={certificarNotas} className="mt-3">
                 <input type="hidden" name="curso" value={curso.id} />
                 <input type="hidden" name="periodo" value={periodo} />
-                <BotonConfirmar pregunta="¿Certificas que estas notas son las correctas?">✍ Certificar notas</BotonConfirmar>
+                <BotonConfirmar pregunta="¿Certificas que estas notas son las correctas?">Certificar notas</BotonConfirmar>
               </form>
             )}
           </div>
           <div className="grid content-start gap-2">
             <Descargar href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}`}
               className="rounded-lg bg-marca px-4 py-2 text-center text-sm font-semibold text-white hover:bg-marca-oscuro">
-              ⬇ Boletines de todo el curso (PDF)
+              Boletines de todo el curso (PDF)
             </Descargar>
             <span className="text-center text-xs text-slate-500">Un estudiante por página, en la hoja membretada. Cada boletín individual se baja desde la tabla.</span>
           </div>
@@ -75,7 +76,7 @@ export default async function CursoNotasPage({ params, searchParams }: {
       </section>
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Resumen · {NOMBRE_PERIODO[periodo]}</h2>
+        <h2 className="font-semibold text-marca">Resumen · {NOMBRE_PERIODO[periodo]}</h2>
         {!materias.length ? <p className="mt-3 text-sm text-amber-700">Este curso todavía no tiene asignaturas en la Distribución.</p> : (
           <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-max min-w-full table-fixed border-collapse text-left text-sm">
@@ -101,7 +102,7 @@ export default async function CursoNotasPage({ params, searchParams }: {
                     {materias.map((m) => <td key={m.claseId} className="px-1 py-1.5 text-center tabular-nums">{v(d.nota(m.claseId, periodo, e.id))}</td>)}
                     <td className="border-l border-slate-100 bg-marca-50/60 px-1 py-1.5 text-center font-semibold tabular-nums">{v(d.promedioGeneral(periodo, e.id))}</td>
                     <td className="px-1 py-1.5 text-center">
-                      <Descargar href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}&e=${e.id}`} className="text-xs font-semibold text-marca hover:underline">⬇ PDF</Descargar>
+                      <Descargar href={`/panel/notas/curso/${curso.id}/boletin?p=${periodo}&e=${e.id}`} className="text-xs font-semibold text-marca hover:underline">PDF</Descargar>
                     </td>
                   </tr>
                 ))}

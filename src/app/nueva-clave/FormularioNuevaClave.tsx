@@ -59,7 +59,7 @@ export default function FormularioNuevaClave({ url, clave }: { url: string; clav
         </div>
       )}
       {listo === "ok" && (
-        <form onSubmit={guardar} className="mt-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <form onSubmit={guardar} className="mt-6 grid gap-3 rounded-2xl border-2 border-marca-100 bg-white p-5">
           <CampoClave required autoComplete="new-password" className={campo} placeholder="Nueva contraseña (mínimo 8 caracteres)" value={c1} onChange={(e) => setC1(e.target.value)} />
           <CampoClave required autoComplete="new-password" className={campo} placeholder="Repite la nueva contraseña" value={c2} onChange={(e) => setC2(e.target.value)} />
           {mensaje && (

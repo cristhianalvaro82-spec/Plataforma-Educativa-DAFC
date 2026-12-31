@@ -36,11 +36,11 @@ export default async function DocentesPage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Cabecera titulo="Docentes" texto={`Personal de ${inst.nombre}. Solo el administrador ve esta pantalla.`} />
+      <Cabecera icono="docentes" titulo="Docentes" texto={`Personal de ${inst.nombre}. Solo el administrador ve esta pantalla.`} />
       <Mensajes ok={ok} error={error} />
 
       <section className={tarjeta}>
-        <h2 className="font-semibold text-slate-900">Invitar a un docente</h2>
+        <h2 className="font-semibold text-marca">Invitar a un docente</h2>
         <p className="mt-1 text-sm text-slate-600">
           Escribe su correo. Luego el docente entra a la plataforma, toca <b>Crear cuenta</b> con ese mismo correo y queda dentro de la institución con los roles que elijas.
         </p>
@@ -56,7 +56,7 @@ export default async function DocentesPage({ searchParams }: { searchParams: Pro
 
         {pendientes.length > 0 && (
           <>
-            <h3 className="mt-6 text-sm font-semibold text-slate-800">Invitaciones pendientes ({pendientes.length})</h3>
+            <h3 className="mt-6 text-sm font-semibold text-marca">Invitaciones pendientes ({pendientes.length})</h3>
             <ul className="mt-2 divide-y divide-slate-100 text-sm">
               {pendientes.map((i) => (
                 <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -78,7 +78,7 @@ export default async function DocentesPage({ searchParams }: { searchParams: Pro
 
       <section className={tarjeta}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-semibold text-slate-900">Docentes registrados ({(docentes ?? []).length})</h2>
+          <h2 className="font-semibold text-marca">Docentes registrados ({(docentes ?? []).length})</h2>
           <form className="flex gap-2">
             <input name="q" defaultValue={q} placeholder="Buscar por nombre o correo" className={entrada} />
             <button className={botonSecundario}>Buscar</button>

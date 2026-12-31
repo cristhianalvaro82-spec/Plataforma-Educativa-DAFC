@@ -1,19 +1,13 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { clienteServidor } from "@/lib/supabase/server";
 import { leerConfigSupabase } from "@/lib/supabase/config";
+import Cuadro from "@/components/Cuadro";
+import Icono, { type NombreIcono } from "@/components/Icono";
+import { NOMBRE_ROL } from "@/lib/datos/gestion";
+import { seccionesGestion } from "@/lib/datos/secciones";
+import { VEN_TODO } from "@/lib/notas/datos";
 import ControlSesion from "./ControlSesion";
 import { crearInstitucion, guardarNombre } from "./acciones";
-
-const NOMBRE_ROL: Record<string, string> = {
-  administrador: "Administrador",
-  autoridad: "Autoridad",
-  vicerrectorado: "Vicerrectorado",
-  inspeccion: "Inspección",
-  dece: "DECE",
-  tutor: "Tutor",
-  docente: "Docente",
-};
 
 export const dynamic = "force-dynamic";
 
@@ -41,27 +35,33 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
   const faltaActualizar = !!errorInst;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
+    <main>
       <ControlSesion url={cfg.url} clave={cfg.key} />
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Hola, {nombreCompleto || "docente"}
-          </h1>
-          <p className="text-slate-600">Bienvenido a tu plataforma docente.</p>
-          <p className="text-sm text-slate-400">{user.email}</p>
+      <section className="overflow-hidden bg-marca text-white">
+        <div className="mx-auto flex max-w-6xl items-end justify-between gap-3 px-4">
+          <div className="min-w-0 self-center py-7 sm:py-10">
+            <h1 className="text-3xl leading-none sm:text-5xl">Hola, {nombres || nombreCompleto || "docente"}</h1>
+            <p className="mt-2 text-base text-marca-100 sm:text-lg">¿Qué necesitas hacer hoy?</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[...new Set([...porInstitucion.values()].flatMap((i) => i.roles))].map((r) => (
+                <span key={r} className="flex items-center gap-2 rounded-xl bg-white py-1.5 pl-2.5 pr-3.5 text-sm font-bold text-marca">
+                  {r in NOMBRE_ROL && <Icono nombre={r as NombreIcono} />}{NOMBRE_ROL[r] ?? r}
+                </span>
+              ))}
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/docentes.png" alt="" className="-mb-24 w-32 shrink-0 self-start pt-3 sm:-mb-40 sm:mr-8 sm:w-60" />
         </div>
-        <form action="/auth/salir" method="post">
-          <button className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Cerrar sesión</button>
-        </form>
-      </div>
+      </section>
+      <div className="mx-auto max-w-6xl px-4 pb-12">
 
       {errorMsg && <p className="mt-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{errorMsg}</p>}
       {okMsg && <p className="mt-6 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">{okMsg}</p>}
 
       {!nombreCompleto && (
-        <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-semibold text-slate-900">¿Cómo te llamas?</h2>
+        <section className="mt-8 rounded-2xl border-2 border-marca-100 bg-white p-6">
+          <h2 className="font-semibold text-marca">¿Cómo te llamas?</h2>
           <p className="mt-1 text-sm text-slate-600">Tu nombre aparecerá en el saludo y en los documentos.</p>
           <form action={guardarNombre} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
             <input name="nombres" required placeholder="Nombres" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -78,8 +78,8 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
       )}
 
       {faltaActualizar ? null : porInstitucion.size === 0 ? (
-        <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-semibold text-slate-900">Registra tu unidad educativa</h2>
+        <section className="mt-8 rounded-2xl border-2 border-marca-100 bg-white p-6">
+          <h2 className="font-semibold text-marca">Registra tu unidad educativa</h2>
           <p className="mt-1 text-sm text-slate-600">
             Quien la registra queda como administrador y luego invita a los demás docentes.
           </p>
@@ -91,72 +91,37 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
           </form>
         </section>
       ) : (
-        <section className="mt-8 grid gap-4">
-          {[...porInstitucion.entries()].map(([id, i]) => (
-            <div key={id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="font-semibold text-slate-900">{i.nombre}</h2>
-              {i.amie && <p className="text-sm text-slate-600">AMIE {i.amie}</p>}
-              <div className="mt-3 flex flex-wrap gap-2">
-                {i.roles.map((r) => (
-                  <span key={r} className="rounded-full bg-marca-50 px-2.5 py-0.5 text-xs font-medium text-marca">{NOMBRE_ROL[r] ?? r}</span>
-                ))}
+        <>
+          {[...porInstitucion.entries()].map(([id, i]) => {
+            const gestion = seccionesGestion(i.roles);
+            return (
+              <div key={id}>
+                {porInstitucion.size > 1 && <p className="mt-8 font-bold text-slate-700">{i.nombre}{i.amie && ` · AMIE ${i.amie}`}</p>}
+                <h2 className="mt-8 text-2xl text-marca">Mi trabajo diario</h2>
+                <div className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+                  <Cuadro tamano="grande" href="/panel/asistencia" icono="asistencia" titulo="Asistencia" texto="Tomar lista y ver el mes" />
+                  <Cuadro tamano="grande" href="/panel/notas" icono="notas" titulo="Notas" texto="Insumos, proyecto y examen" />
+                  {i.roles.some((r) => VEN_TODO.includes(r)) && (
+                    <Cuadro tamano="grande" href="/panel/asistencia/diario" icono="dia" titulo="Panel del día" texto="Ausentes, atrasos y alertas" />
+                  )}
+                  <Cuadro tamano="grande" href="/membrete" icono="oficios" titulo="Oficios" texto="Word con hoja membretada" />
+                  {!gestion.length && <Cuadro tamano="grande" href="/panel/institucion" icono="institucion" titulo="Mi institución" texto="Datos y autoridades" />}
+                </div>
+                {gestion.length > 0 && (
+                  <>
+                    <h2 className="mt-9 text-2xl text-marca">Gestión de la institución</h2>
+                    <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                      {gestion.map((s) => <Cuadro key={s.href} href={s.href} icono={s.icono} titulo={s.titulo} texto={s.texto} />)}
+                      <Cuadro href="/panel/institucion" icono="institucion" titulo="Mi institución" texto="Datos y autoridades" />
+                    </div>
+                  </>
+                )}
               </div>
-              <h3 className="mt-5 text-sm font-semibold text-slate-800">Pasos para empezar</h3>
-              <ol className="mt-2 grid gap-2 text-sm">
-                <li>
-                  <Link href="/panel/institucion" className="flex items-center justify-between rounded-lg border border-marca-200 bg-marca-50 px-3 py-2 text-marca hover:bg-marca-100">
-                    <span>1. Completar datos, logo y autoridades de la institución</span><span>→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/membrete" className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-slate-700 hover:bg-slate-50">
-                    <span>2. Probar un oficio en Word con el membrete</span><span>→</span>
-                  </Link>
-                </li>
-              </ol>
-              <Link href="/panel/notas" className="mt-5 flex items-center justify-between rounded-lg border-2 border-marca bg-marca px-4 py-3 text-white hover:bg-marca-oscuro">
-                <span>
-                  <span className="block text-sm font-semibold">Notas</span>
-                  <span className="block text-xs text-marca-100">Registrar insumos, proyecto y examen de mis asignaturas</span>
-                </span>
-                <span>→</span>
-              </Link>
-              <Link href="/panel/asistencia" className="mt-3 flex items-center justify-between rounded-lg border-2 border-marca bg-white px-4 py-3 text-marca hover:bg-marca-50">
-                <span>
-                  <span className="block text-sm font-semibold">Asistencia</span>
-                  <span className="block text-xs text-slate-500">Tomar asistencia, reporte mensual y panel del día</span>
-                </span>
-                <span>→</span>
-              </Link>
-              {!i.roles.includes("administrador") && i.roles.some((r) => ["inspeccion", "dece", "vicerrectorado", "autoridad"].includes(r)) && (
-                <Link href="/panel/gestion/estudiantes" className="mt-5 block rounded-lg border border-marca-200 bg-white px-3 py-3 hover:bg-marca-50">
-                  <span className="block text-sm font-semibold text-marca">Estudiantes</span>
-                  <span className="block text-xs text-slate-500">Nóminas por curso y fichas</span>
-                </Link>
-              )}
-              {i.roles.includes("administrador") && (
-                <>
-                  <h3 className="mt-5 text-sm font-semibold text-slate-800">Gestión de la institución</h3>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-                    {[
-                      ["/panel/gestion/docentes", "Docentes", "Invitar, roles, nombres y estado"],
-                      ["/panel/gestion/cursos", "Cursos y asignaturas", "Año lectivo, paralelos y materias"],
-                      ["/panel/gestion/distribucion", "Distribución", "Qué docente da cada asignatura"],
-                      ["/panel/gestion/estudiantes", "Estudiantes", "Nóminas por curso y fichas"],
-                      ["/panel/gestion/notas", "Notas: trimestres", "Porcentajes, cierre y correcciones"],
-                    ].map(([href, titulo, texto]) => (
-                      <Link key={href} href={href} className="rounded-lg border border-marca-200 bg-white px-3 py-3 hover:bg-marca-50">
-                        <span className="block text-sm font-semibold text-marca">{titulo}</span>
-                        <span className="block text-xs text-slate-500">{texto}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          ))}
-        </section>
+            );
+          })}
+        </>
       )}
+      </div>
     </main>
   );
 }

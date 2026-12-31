@@ -64,8 +64,8 @@ export default function FormularioInstitucion(props: {
   const d = !props.editable;
   return (
     <form onSubmit={guardar} className="mt-6 grid gap-6">
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="mb-3 font-semibold text-slate-800">Datos de la unidad educativa</h2>
+      <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+        <h2 className="mb-3 font-semibold text-marca">Datos de la unidad educativa</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <input disabled={d} className={`${campo} sm:col-span-2`} placeholder="Nombre" value={v("nombre")} onChange={set("nombre")} required />
           <input disabled={d} className={campo} placeholder="Código AMIE" value={v("codigo_amie")} onChange={set("codigo_amie")} />
@@ -88,8 +88,8 @@ export default function FormularioInstitucion(props: {
         </div>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="mb-3 font-semibold text-slate-800">Logo y color del membrete</h2>
+      <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+        <h2 className="mb-3 font-semibold text-marca">Logo y color del membrete</h2>
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
             {vistaLogo ? <img src={vistaLogo} alt="Logo" className="max-h-full max-w-full object-contain" /> : <span className="text-xs text-slate-400">Sin logo</span>}
@@ -106,8 +106,8 @@ export default function FormularioInstitucion(props: {
         </div>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="mb-1 font-semibold text-slate-800">Autoridades que firman</h2>
+      <section className="rounded-2xl border-2 border-marca-100 bg-white p-5">
+        <h2 className="mb-1 font-semibold text-marca">Autoridades que firman</h2>
         <p className="mb-3 text-sm text-slate-500">Se usan en las firmas de oficios, actas y planificaciones.</p>
         <div className="grid gap-3">
           {autoridades.map((a, i) => (

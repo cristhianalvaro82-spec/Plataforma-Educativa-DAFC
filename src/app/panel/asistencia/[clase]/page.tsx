@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Titulo from "@/components/Titulo";
 import Descargar from "@/components/Descargar";
 import { notFound } from "next/navigation";
 import Mensajes, { botonPrincipal, tarjeta } from "@/app/panel/gestion/Mensajes";
@@ -60,7 +61,7 @@ export default async function AsistenciaClasePage({ params, searchParams }: {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
       <Link href="/panel/asistencia" className="text-sm text-marca hover:underline">← Asistencia</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">{clase.asignaturas?.nombre} · {nombreCurso(clase.cursos)}</h1>
+      <Titulo icono="asistencia">{clase.asignaturas?.nombre} · {nombreCurso(clase.cursos)}</Titulo>
       <p className="text-sm text-slate-600">
         {clase.cursos.especialidad ? `${clase.cursos.especialidad} · ` : ""}Jornada {clase.cursos.jornada}
         {clase.perfiles ? ` · Docente: ${clase.perfiles.apellidos} ${clase.perfiles.nombres}` : ""}
@@ -76,7 +77,7 @@ export default async function AsistenciaClasePage({ params, searchParams }: {
           </div>
           <div className="flex flex-wrap gap-2">
             <Descargar href={`/panel/asistencia/${claseId}/hoja?mes=${mes}&llena=1`} className="rounded-lg bg-marca px-3 py-1.5 text-sm font-semibold text-white hover:bg-marca-oscuro">
-              🖨 Asistencia del mes (PDF)
+              Asistencia del mes (PDF)
             </Descargar>
             <Descargar href={`/panel/asistencia/${claseId}/hoja?mes=${mes}`} className="rounded-lg border border-marca-200 px-3 py-1.5 text-sm font-medium text-marca hover:bg-marca-50">
               Hoja en blanco para el leccionario
@@ -96,7 +97,7 @@ export default async function AsistenciaClasePage({ params, searchParams }: {
             estudiantes={estudiantes.map((e) => ({ id: e.id, numero: e.numero, nombre: `${e.apellidos} ${e.nombres}`, retirado: e.retirado }))} />
           {puede && (
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <BotonGuardar className={botonPrincipal}>💾 Guardar asistencia</BotonGuardar>
+              <BotonGuardar className={botonPrincipal}>Guardar asistencia</BotonGuardar>
               {sp.ok && <span className="rounded-lg bg-green-50 px-3 py-2 text-sm font-medium text-green-800">✔ {sp.ok}</span>}
               {sp.error && <span className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">⚠ {sp.error}</span>}
             </div>

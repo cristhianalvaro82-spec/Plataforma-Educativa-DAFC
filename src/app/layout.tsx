@@ -1,20 +1,15 @@
 import { Suspense } from "react";
 import Aviso from "@/components/Aviso";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Baloo_2, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { NOMBRE_SITIO, SUBTITULO_SITIO } from "@/lib/sitio";
 import Encabezado from "./Encabezado";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+/** Letra de los textos. */
+const textos = Nunito_Sans({ variable: "--font-textos", subsets: ["latin"] });
+/** Letra de los títulos. */
+const titulos = Baloo_2({ variable: "--font-titulos", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: `${NOMBRE_SITIO} · ${SUBTITULO_SITIO}`,
@@ -29,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${textos.variable} ${titulos.variable} antialiased`}
       >
         <Encabezado />
         {children}
