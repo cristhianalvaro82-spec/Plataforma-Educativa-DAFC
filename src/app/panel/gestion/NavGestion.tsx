@@ -8,6 +8,7 @@ export const SECCIONES = [
   ["/panel/gestion/cursos", "Cursos y asignaturas"],
   ["/panel/gestion/distribucion", "Distribución"],
   ["/panel/gestion/estudiantes", "Estudiantes"],
+  ["/panel/gestion/notas", "Notas"],
 ] as const;
 
 /** Menú de Gestión en forma de pestañas; resalta la sección actual. */
