@@ -37,6 +37,8 @@ export function volver(ruta: string, tipo: "ok" | "error", texto: string): never
 
 /** Traduce los errores más comunes de la base a lenguaje sencillo. */
 export function explicar(mensaje: string) {
+  const protegido = mensaje.match(/PROTEGIDO:\s*(.*)/);
+  if (protegido) return protegido[1];
   if (/duplicate|unique/i.test(mensaje)) return "Ese registro ya existe.";
   if (/foreign key/i.test(mensaje)) return "No se puede borrar porque tiene información asociada.";
   if (/permission|row-level/i.test(mensaje)) return "No tienes permiso para hacer ese cambio.";
