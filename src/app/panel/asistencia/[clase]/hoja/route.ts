@@ -48,12 +48,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ clase: s
   const bytes = await crearHojaMensual(inst, {
     titulo: "REGISTRO MENSUAL DE ASISTENCIA",
     subtitulo: `${nombreMes(mes).toLocaleUpperCase("es-EC")}${clase.cursos.anios_lectivos ? ` · AÑO LECTIVO ${clase.cursos.anios_lectivos.nombre}` : ""}`,
-    datos: [["Asignatura:", clase.asignaturas?.nombre ?? ""], ["Docente:", docente], ["Curso:", curso]],
+    datos: [["Asignatura:", clase.asignaturas?.nombre ?? ""], ["Docente:", docente], ["Curso:", curso],
+      ["Días de clase del mes:", llena ? `${horaDia.size} registrados` : "_____"]],
     leyenda: llena
-      ? "•  asistió    FI  falta injustificada    FJ  falta justificada    A  atraso    (gris: sin clase registrada)"
+      ? "•  asistió   FI  falta injustificada   FJ  falta justificada   A  atraso (cuenta como asistido)   gris: sin clase   Asis. = días asistidos"
       : "Marque solo:  FI = falta injustificada   FJ = falta justificada   A = atraso.  En blanco = asistió. Anote la hora de cada día.",
     dias: dias.map((d) => ({ inicial: inicialDia(d), numero: String(Number(d.slice(8))), hora: horaDia.get(d) ? `${horaDia.get(d)!.hora}.ª` : llena ? "" : "h:" })),
-    totales: llena ? ["FI", "FJ", "A"] : undefined,
+    totales: llena ? ["Asis.", "FI", "FJ", "A"] : undefined,
     filas: estudiantes.map((e) => {
       let fi = 0, fj = 0, at = 0;
       const celdas = dias.map((d) => {
@@ -64,7 +65,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ clase: s
         if (m === "T") { at++; return "A"; }
         return "";
       });
-      return { numero: e.numero, nombre: `${e.apellidos} ${e.nombres}`, celdas, totales: llena ? [fi, fj, at] : undefined };
+      return { numero: e.numero, nombre: `${e.apellidos} ${e.nombres}`, celdas, totales: llena ? [horaDia.size - fi - fj, fi, fj, at] : undefined };
     }),
     firma: { nombre: docente, cargo: "DOCENTE" },
   });

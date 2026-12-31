@@ -38,16 +38,17 @@ export async function cargarAsistenciaCurso(cursoId: string, mes: string) {
   const tabla = new Map<string, { estado: EstadoDia; alerta: boolean; horasAusente: number[] }>();
   for (const e of estudiantes) for (const d of dias) tabla.set(`${e.id}|${d}`, resumenDia(porFecha.get(d) ?? [], nov, justificaciones, e.id, d));
   const totales = (estId: string) => {
-    let fi = 0, fj = 0, at = 0, alertas = 0;
+    let fi = 0, fj = 0, at = 0, alertas = 0, conClase = 0;
     for (const d of dias) {
       const r = tabla.get(`${estId}|${d}`)!;
+      if (r.estado) conClase++;
       if (r.estado === "A") fi++; else if (r.estado === "J") fj++; else if (r.estado === "T") at++;
       if (r.alerta) alertas++;
     }
-    return { fi, fj, at, alertas };
+    return { fi, fj, at, alertas, dias: conClase, asistidos: conClase - fi - fj };
   };
   return {
-    ...ctx, curso, anio: curso.anios_lectivos?.nombre ?? "", dias, estudiantes, porFecha, tabla, totales, justificaciones,
+    ...ctx, diasConClase: dias.filter((d) => porFecha.has(d)).length, curso, anio: curso.anios_lectivos?.nombre ?? "", dias, estudiantes, porFecha, tabla, totales, justificaciones,
     nombreTutor: tutor ? `${tutor.apellidos} ${tutor.nombres}` : "", esTutor, esDocente,
     faltaMigracion: faltaMigracion(error),
   };

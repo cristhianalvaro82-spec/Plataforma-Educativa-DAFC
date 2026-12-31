@@ -16,14 +16,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ curso: s
   const bytes = await crearHojaMensual(inst, {
     titulo: "REPORTE MENSUAL DE ASISTENCIA",
     subtitulo: `${nombreMes(mes).toLocaleUpperCase("es-EC")} · AÑO LECTIVO ${d.anio}`,
-    datos: [["Curso:", `${c.grado} "${c.paralelo}"${c.especialidad ? ` · ${c.especialidad}` : ""}`], ["Jornada:", c.jornada], ["Tutor/a:", d.nombreTutor || "—"]],
-    leyenda: "•  asistió    FI  falta injustificada    FJ  falta justificada    A  atraso    (gris: sin registro)   ·   Asistencia del día = primera hora registrada.",
+    datos: [["Curso:", `${c.grado} "${c.paralelo}"${c.especialidad ? ` · ${c.especialidad}` : ""}`], ["Jornada:", c.jornada], ["Tutor/a:", d.nombreTutor || "—"], ["Días de clase del mes:", `${d.diasConClase} registrados`]],
+    leyenda: "•  asistió   FI  falta injustificada   FJ  justificada   A  atraso (cuenta como asistido)   gris: sin registro   Asis. = días asistidos",
     dias: d.dias.map((x) => ({ inicial: inicialDia(x), numero: String(Number(x.slice(8))) })),
-    totales: ["FI", "FJ", "A"],
+    totales: ["Asis.", "FI", "FJ", "A"],
     filas: d.estudiantes.filter((e) => !e.retirado).map((e) => {
       const t = d.totales(e.id);
       return {
-        numero: e.numero, nombre: `${e.apellidos} ${e.nombres}`, totales: [t.fi, t.fj, t.at],
+        numero: e.numero, nombre: `${e.apellidos} ${e.nombres}`, totales: [t.dias - t.fi - t.fj, t.fi, t.fj, t.at],
         celdas: d.dias.map((x) => { const r = d.tabla.get(`${e.id}|${x}`)!; return r.estado ? LETRA[r.estado] : null; }),
       };
     }),

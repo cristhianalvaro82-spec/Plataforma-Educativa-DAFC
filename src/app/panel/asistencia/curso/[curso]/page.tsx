@@ -46,11 +46,11 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
         </div>
         <p className="mt-3 text-sm text-slate-600">
           La asistencia del día es la de la <b>primera hora registrada</b> por cualquier docente. <b className="text-rojo">FI</b> falta injustificada ·
-          <b className="text-marca"> FJ</b> justificada · <b className="text-amber-700">A</b> atraso · ⚠ estuvo en una hora y faltó en otra posterior · gris: ningún docente registró.
+          <b className="text-marca"> FJ</b> justificada · <b className="text-amber-700">A</b> atraso · ⚠ estuvo en una hora y faltó en otra posterior · gris: ningún docente registró. Asis. = días asistidos sobre días con clase (el atraso cuenta como asistido).
         </p>
         <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-max min-w-full table-fixed border-collapse text-left text-sm">
-            <colgroup><col className="w-10" /><col className="w-56" />{dias.map((x) => <col key={x} className="w-8" />)}<col className="w-10" /><col className="w-10" /><col className="w-10" /></colgroup>
+            <colgroup><col className="w-10" /><col className="w-56" />{dias.map((x) => <col key={x} className="w-8" />)}<col className="w-12" /><col className="w-10" /><col className="w-10" /><col className="w-10" /></colgroup>
             <thead className="bg-marca-50 text-xs text-slate-600">
               <tr>
                 <th className="sticky left-0 bg-marca-50 px-2 py-2">N.º</th>
@@ -60,7 +60,7 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
                     <span className="block text-[10px] font-normal uppercase">{inicialDia(x)}</span><span className="block font-semibold">{Number(x.slice(8))}</span>
                   </th>
                 ))}
-                <th className="border-l border-slate-200 px-1 text-center text-rojo">FI</th><th className="px-1 text-center text-marca">FJ</th><th className="px-1 text-center text-amber-700">A</th>
+                <th className="border-l border-slate-200 px-1 text-center text-green-700" title="Días asistidos (el atraso cuenta como asistido)">Asis.</th><th className="px-1 text-center text-rojo">FI</th><th className="px-1 text-center text-marca">FJ</th><th className="px-1 text-center text-amber-700">A</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -80,7 +80,8 @@ export default async function AsistenciaCursoPage({ params, searchParams }: {
                         </td>
                       );
                     })}
-                    <td className="border-l border-slate-100 text-center font-semibold tabular-nums text-rojo">{t.fi}</td>
+                    <td className="border-l border-slate-100 text-center font-semibold tabular-nums text-green-700">{t.asistidos}/{t.dias}</td>
+                    <td className="text-center font-semibold tabular-nums text-rojo">{t.fi}</td>
                     <td className="text-center font-semibold tabular-nums text-marca">{t.fj}</td>
                     <td className="text-center font-semibold tabular-nums text-amber-700">{t.at}</td>
                   </tr>

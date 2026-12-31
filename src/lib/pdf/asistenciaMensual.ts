@@ -22,7 +22,7 @@ export async function crearHojaMensual(inst: DatosInstitucion, h: HojaMensual): 
   const pdf = await PDFDocument.create();
   pdf.setTitle(`${h.titulo} · ${h.subtitulo}`);
   const { normal, negrita, pagina } = await prepararMembrete(pdf, inst);
-  const x0 = 38, ancho = A4[0] - 76, wN = 16, wTot = h.totales ? 17 : 0, wNom = 150;
+  const x0 = 38, ancho = A4[0] - 76, wN = 16, wTot = h.totales ? 20 : 0, wNom = 150;
   const nTot = h.totales?.length ?? 0;
   const wDia = (ancho - wN - wNom - wTot * nTot) / Math.max(1, h.dias.length);
 
